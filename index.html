@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paul Barnes Jr. | Touring &amp; Session Drummer</title>
+  <meta name="description" content="Official EPK and booking site for touring and session drummer Paul Barnes Jr. High-energy live rock, arena festival performance, and session drumming.">
+
+  <!-- Open Graph (prepared 1200x630 card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paul Barnes Jr. | Touring &amp; Session Drummer">
+  <meta property="og:description" content="Official EPK and booking site for touring and session drummer Paul Barnes Jr.">
+  <meta property="og:image" content="./assets/images/og-paul-barnes-jr.jpg">
+
+  <!-- Google Fonts: Cinzel Black (900), Great Vibes (400), Raleway (300, 400, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Great+Vibes&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/hero.css">
+  <link rel="stylesheet" href="./styles/tour-log.css">
+</head>
+<body>
+  <!-- Reusable Sitewide SVG Filters & Live Letter-Shape ClipPath for "PAUL" & "BARNES" -->
+  <svg class="pbj-svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <!-- Sitewide Photo Grade: High-Contrast Black & White with Subtle Film Grain (clipped strictly to SourceAlpha) -->
+      <filter id="pbj-bw-grain" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feColorMatrix type="saturate" values="0" result="gray" />
+        <feComponentTransfer in="gray" result="contrast">
+          <feFuncR type="linear" slope="1.28" intercept="-0.14" />
+          <feFuncG type="linear" slope="1.28" intercept="-0.14" />
+          <feFuncB type="linear" slope="1.28" intercept="-0.14" />
+        </feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="5" result="rawNoise" />
+        <feColorMatrix type="saturate" values="0" in="rawNoise" result="monoNoise" />
+        <feComponentTransfer in="monoNoise" result="softNoise">
+          <feFuncR type="linear" slope="0.20" intercept="0.40" />
+          <feFuncG type="linear" slope="0.20" intercept="0.40" />
+          <feFuncB type="linear" slope="0.20" intercept="0.40" />
+        </feComponentTransfer>
+        <feBlend mode="soft-light" in="contrast" in2="softNoise" result="grained" />
+        <feComposite in="grained" in2="SourceAlpha" operator="in" />
+      </filter>
+
+      <!-- Live Glyph ClipPath: exact "PAUL" & "BARNES" letter shapes synced every scroll frame ("JR." excluded — solid blue on top) -->
+      <clipPath id="hero-letters-clip" clipPathUnits="userSpaceOnUse">
+        <text id="clip-text-paul" class="hero__clip-glyph" x="0" y="0">PAUL</text>
+        <text id="clip-text-barnes" class="hero__clip-glyph" x="0" y="0">BARNES</text>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#hero-main">Skip to main content</a>
+
+  <!-- FIXED full-viewport bg-3 paper background (iOS Safari safe; zero tint, zero overlay, stays completely still on scroll) -->
+  <div class="page-bg-fixed" aria-hidden="true"></div>
+
+  <!-- Headerless fixed top navigation (display: contents prevents stacking-context isolation so PBJ logo blends live with scrolling content) -->
+  <header class="site-header" id="site-header">
+    <a class="site-brand" href="./" aria-label="Paul Barnes Jr. home">
+      <img
+        class="site-brand__logo"
+        src="./assets/brand/pbj-logo-light.svg"
+        alt="PBJ Paul Barnes Jr. logo"
+        width="84"
+        height="45"
+      >
+    </a>
+    <span class="site-header__role">Touring &amp; Session Drummer</span>
+  </header>
+
+  <main id="hero-main">
+    <section class="hero" id="hero-section" aria-labelledby="hero-heading">
+      <!-- Single Semantic H1 (display: contents): PAUL & BARNES sit at z:1 behind photos; JR. sits at z:4 solid blue ON TOP of every photo -->
+      <h1 id="hero-heading" class="hero__name">
+        <span class="hero__line-row hero__line-row--1" data-clip-source="paul">PAUL<span class="hero__baseline-probe" aria-hidden="true"></span></span>
+        <span class="hero__line-row hero__line-row--2" data-clip-source="barnes">BARNES<span class="hero__baseline-probe" aria-hidden="true"></span></span>
+        <span class="hero__line-row hero__line-row--3">JR.</span>
+      </h1>
+
+      <!-- LAYER 2 (Base Photos, z:2): Hard-edged B&W + grain Blocks A & C + Full transparent Paul cut-out Block B -->
+      <div class="hero__photos">
+        <figure class="hero__photo-block hero__photo-block--a" data-photo-block="a">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hard-rock-louder-than-life-crowd-1x.webp 1x, ./assets/images/hard-rock-louder-than-life-crowd-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--a pbj-photo-grade"
+              src="./assets/images/hard-rock-louder-than-life-crowd-1x.jpg"
+              srcset="./assets/images/hard-rock-louder-than-life-crowd-1x.jpg 1x, ./assets/images/hard-rock-louder-than-life-crowd-2x.jpg 2x"
+              width="1280"
+              height="960"
+              alt="Festival crowd view from behind Paul Barnes Jr.'s drum kit at Louder Than Life"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+
+        <figure class="hero__photo-block hero__photo-block--b hero__photo-block--cutout" data-photo-block="b">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hero-paul-profile-cutout-1x.webp 1x, ./assets/images/hero-paul-profile-cutout-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--b pbj-photo-grade"
+              src="./assets/images/hero-paul-profile-cutout-1x.png"
+              srcset="./assets/images/hero-paul-profile-cutout-1x.png 1x, ./assets/images/hero-paul-profile-cutout-2x.png 2x"
+              width="1095"
+              height="1363"
+              alt="Full transparent side-profile cut-out of drummer Paul Barnes Jr. gripping both drumsticks upright"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+
+        <figure class="hero__photo-block hero__photo-block--c" data-photo-block="c">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.webp 1x, ./assets/images/hard-rock-arena-spotlight-stick-raise-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--c pbj-photo-grade"
+              src="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg"
+              srcset="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg 1x, ./assets/images/hard-rock-arena-spotlight-stick-raise-2x.jpg 2x"
+              width="1280"
+              height="960"
+              alt="Paul Barnes Jr. raising a drumstick under arena stage spotlights"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+      </div>
+
+      <!-- LAYER 3 (Drastic Inverted High-Contrast Photo Copies, z:3): clipped strictly to "PAUL" & "BARNES" letter shapes (and Paul's alpha silhouette) -->
+      <div class="hero__negative-photos" aria-hidden="true">
+        <div class="hero__photo-block hero__photo-block--a">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hard-rock-louder-than-life-crowd-1x.webp 1x, ./assets/images/hard-rock-louder-than-life-crowd-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--a pbj-photo-negative pbj-photo-negative--a"
+              src="./assets/images/hard-rock-louder-than-life-crowd-1x.jpg"
+              srcset="./assets/images/hard-rock-louder-than-life-crowd-1x.jpg 1x, ./assets/images/hard-rock-louder-than-life-crowd-2x.jpg 2x"
+              width="1280"
+              height="960"
+              alt=""
+              decoding="async"
+            >
+          </picture>
+        </div>
+
+        <div class="hero__photo-block hero__photo-block--b hero__photo-block--cutout">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hero-paul-profile-cutout-1x.webp 1x, ./assets/images/hero-paul-profile-cutout-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--b pbj-photo-negative pbj-photo-negative--paul"
+              src="./assets/images/hero-paul-profile-cutout-1x.png"
+              srcset="./assets/images/hero-paul-profile-cutout-1x.png 1x, ./assets/images/hero-paul-profile-cutout-2x.png 2x"
+              width="1095"
+              height="1363"
+              alt=""
+              decoding="async"
+            >
+          </picture>
+        </div>
+
+        <div class="hero__photo-block hero__photo-block--c">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.webp 1x, ./assets/images/hard-rock-arena-spotlight-stick-raise-2x.webp 2x"
+            >
+            <img
+              class="hero__photo-img hero__photo-img--c pbj-photo-negative"
+              src="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg"
+              srcset="./assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg 1x, ./assets/images/hard-rock-arena-spotlight-stick-raise-2x.jpg 2x"
+              width="1280"
+              height="960"
+              alt=""
+              decoding="async"
+            >
+          </picture>
+        </div>
+      </div>
+
+      <!-- NEW SINGLE CTA: Handwritten Setlist Style in Great Vibes #2A5C8A right at Paul's drumstick tips -->
+      <a class="hero__cta-setlist" href="/booking" aria-label="Book Paul">
+        <span class="hero__cta-row">
+          <span class="hero__cta-text">Book Paul</span>
+          <!-- Small hand-drawn setlist arrow -->
+          <svg class="hero__cta-arrow" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+            <path d="M4 24 C12 20, 21 14, 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M21 6 C25 6.5, 29 6, 33 5.5 C31 9.5, 30 13.5, 29.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <!-- Uneven hand-drawn marker underline stroke (draws across on hover/focus) -->
+        <svg class="hero__cta-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path class="hero__cta-underline-path" d="M4 12 C42 7, 94 14, 146 9 C178 6, 200 10, 216 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <!-- Vertical Gig-Poster Spine Tagline along the right edge (real text in normal reading order; horizontal fallback on 390px mobile) -->
+      <p class="hero__tagline" data-scroll-tagline>Power you can feel. Precision you can count on.</p>
+    </section>
+
+    <!-- SECTION 2: THE TOUR LOG (Pinned horizontal-scroll itinerary on desktop; vertical stack on mobile & reduced motion) -->
+    <section class="tour-log" id="tour-log" aria-labelledby="tour-log-heading">
+      <div class="tour-log__runway" data-tour-runway>
+        <div class="tour-log__viewport" data-tour-viewport>
+          <div class="tour-log__track" data-tour-track>
+            <!-- Continuous connecting road line (fills in deep blue #2A5C8A with scroll progress) -->
+            <div class="tour-log__road-line" aria-hidden="true">
+              <div class="tour-log__road-fill" data-tour-road-fill></div>
+            </div>
+
+            <!-- INTRO PANEL -->
+            <div class="tour-log__intro">
+              <div class="tour-log__intro-inner">
+                <h2 id="tour-log-heading" class="tour-log__heading">The Tour Log</h2>
+                <p class="tour-log__bio">Paul Barnes Jr. is a professional drummer, touring musician, and session player who has been playing since childhood. Known for his versatility, work ethic, and ability to adapt to different musical styles, Paul has built experience across live performances, touring, studio recording, and musical direction.</p>
+              </div>
+              <span class="tour-log__scroll-cue" aria-hidden="true">
+                <span class="tour-log__scroll-cue-line"></span>
+                Scroll to follow the route
+              </span>
+            </div>
+
+            <!-- 4 ROAD STOPS (Strict order & verified facts only; one road-line dot per stop) -->
+            <ol class="tour-log__stops">
+              <!-- STOP 1: 2024 — Direct support for John5 -->
+              <li class="tour-log__stop tour-log__stop--1" data-tour-stop="1">
+                <div class="tour-log__stop-meta">
+                  <p class="tour-log__numeral" data-tour-depth="numeral">2024</p>
+                </div>
+                <div class="tour-log__copy">
+                  <h3 class="tour-log__headline">Direct support for John5</h3>
+                  <p class="tour-log__detail">Opened for him multiple times</p>
+                </div>
+                <figure class="tour-log__photo-wrap tour-log__photo-wrap--1" data-tour-depth="photo">
+                  <div class="tour-log__photo-frame">
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="./assets/images/hard-rock-tally-ho-stick-raise-1x.webp 1x, ./assets/images/hard-rock-tally-ho-stick-raise-2x.webp 2x"
+                      >
+                      <img
+                        class="tour-log__photo tour-log__photo--1 pbj-photo-grade"
+                        src="./assets/images/hard-rock-tally-ho-stick-raise-1x.jpg"
+                        srcset="./assets/images/hard-rock-tally-ho-stick-raise-1x.jpg 1x, ./assets/images/hard-rock-tally-ho-stick-raise-2x.jpg 2x"
+                        width="1280"
+                        height="854"
+                        alt="Paul Barnes Jr. raising a drumstick behind his kit under dark stage lighting"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </picture>
+                  </div>
+                </figure>
+              </li>
+
+              <!-- STOP 2: 2024–25 — National tour with Liliac (Rocklahoma & Welcome to Rockville) -->
+              <li class="tour-log__stop tour-log__stop--2" data-tour-stop="2">
+                <div class="tour-log__stop-meta">
+                  <p class="tour-log__numeral tour-log__numeral--range" data-tour-depth="numeral">2024–25</p>
+                </div>
+                <div class="tour-log__copy">
+                  <h3 class="tour-log__headline">National tour with Liliac</h3>
+                  <ul class="tour-log__festivals" aria-label="Festivals played">
+                    <li class="tour-log__festival-tag">Rocklahoma</li>
+                    <li class="tour-log__festival-tag">Welcome to Rockville</li>
+                  </ul>
+                </div>
+                <figure class="tour-log__photo-wrap tour-log__photo-wrap--2" data-tour-depth="photo">
+                  <div class="tour-log__photo-frame">
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="./assets/images/hard-rock-electric-blue-groove-1x.webp 1x, ./assets/images/hard-rock-electric-blue-groove-2x.webp 2x"
+                      >
+                      <img
+                        class="tour-log__photo tour-log__photo--2 pbj-photo-grade"
+                        src="./assets/images/hard-rock-electric-blue-groove-1x.jpg"
+                        srcset="./assets/images/hard-rock-electric-blue-groove-1x.jpg 1x, ./assets/images/hard-rock-electric-blue-groove-2x.jpg 2x"
+                        width="960"
+                        height="640"
+                        alt="Paul Barnes Jr. locked into a high-energy live drum fill on tour"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </picture>
+                  </div>
+                </figure>
+              </li>
+
+              <!-- STOP 3: Shared stages with — Quiet Riot / Slaughter / Great White (no year) -->
+              <li class="tour-log__stop tour-log__stop--3" data-tour-stop="3">
+                <div class="tour-log__stop-meta">
+                  <h3 class="tour-log__stencil-label" data-tour-depth="numeral">Shared stages with</h3>
+                </div>
+                <p class="tour-log__shared-bands">
+                  <span class="tour-log__band-item">Quiet Riot</span> <span class="tour-log__slash" aria-hidden="true">/</span>
+                  <span class="tour-log__band-item">Slaughter</span> <span class="tour-log__slash" aria-hidden="true">/</span>
+                  <span class="tour-log__band-item">Great White</span>
+                </p>
+                <figure class="tour-log__photo-wrap tour-log__photo-wrap--3" data-tour-depth="photo">
+                  <div class="tour-log__photo-frame">
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="./assets/images/hard-rock-club-drummer-pov-1x.webp 1x, ./assets/images/hard-rock-club-drummer-pov-2x.webp 2x"
+                      >
+                      <img
+                        class="tour-log__photo tour-log__photo--3 pbj-photo-grade"
+                        src="./assets/images/hard-rock-club-drummer-pov-1x.jpg"
+                        srcset="./assets/images/hard-rock-club-drummer-pov-1x.jpg 1x, ./assets/images/hard-rock-club-drummer-pov-2x.jpg 2x"
+                        width="786"
+                        height="638"
+                        alt="Side-stage drummer view of Paul Barnes Jr. performing live at a rock club"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </picture>
+                  </div>
+                </figure>
+              </li>
+
+              <!-- STOP 4 (FINAL CLIMAX): International — Taj Farrant & 5 Countries (no year) -->
+              <li class="tour-log__stop tour-log__stop--4" data-tour-stop="4">
+                <div class="tour-log__stop-meta">
+                  <h3 class="tour-log__intl-label" data-tour-depth="numeral">International</h3>
+                  <div class="tour-log__copy">
+                    <p class="tour-log__headline">Toured with guitarist Taj Farrant</p>
+                  </div>
+                  <p class="tour-log__countries" data-tour-depth="numeral">
+                    <span class="tour-log__country-row"><span class="tour-log__band-item">Canada</span> <span class="tour-log__slash" aria-hidden="true">/</span> <span class="tour-log__band-item">France</span> <span class="tour-log__slash" aria-hidden="true">/</span> <span class="tour-log__band-item">Spain</span></span>
+                    <span class="tour-log__country-row"><span class="tour-log__band-item">Romania</span> <span class="tour-log__slash" aria-hidden="true">/</span> <span class="tour-log__band-item">Italy</span></span>
+                  </p>
+                </div>
+                <figure class="tour-log__photo-wrap tour-log__photo-wrap--4" data-tour-depth="photo">
+                  <div class="tour-log__photo-frame">
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="./assets/images/bio-curtain-portrait-standing-1x.webp 1x, ./assets/images/bio-curtain-portrait-standing-2x.webp 2x"
+                      >
+                      <img
+                        class="tour-log__photo tour-log__photo--4 pbj-photo-grade"
+                        src="./assets/images/bio-curtain-portrait-standing-1x.jpg"
+                        srcset="./assets/images/bio-curtain-portrait-standing-1x.jpg 1x, ./assets/images/bio-curtain-portrait-standing-2x.jpg 2x"
+                        width="682"
+                        height="1024"
+                        alt="Backstage black-curtain portrait of drummer Paul Barnes Jr. in a black denim jacket"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </picture>
+                  </div>
+                </figure>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./scripts/hero-parallax.js" defer></script>
+  <script src="./scripts/tour-log.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Homepage Hero Stylesheet (Refinement Batch)
+   1. Neutral #FFFFFF PBJ logo flip (mix-blend-mode: difference, zero yellow cast)
+   2. Zero leftover warm #EFE0C0 tones — all surfaces/fallbacks matched to bg-3 (#D5D5D5)
+   3. Darker base photos (substantially darker Block A, moderately darker B & C) +
+      high-contrast bright negative letter copies so "PAUL" & "BARNES" pop instantly
+   4. Blocks A & C scaled +10% with >= 32px clearance intact
+   5. Vertical gig-poster spine tagline along right edge (16px Raleway tracked caps
+      #1A1A1A reading bottom-to-top; clean horizontal fallback on 390px mobile)
+   6. Unified one-construct upward scroll (slowest -> quickest: Name -> Paul+CTA ->
+      Block C -> Block A, zero opposing motion, light rAF easing)
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../assets/fonts/GreatVibes-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../assets/fonts/Raleway-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Neutral bg-3 Paper Palette + Paul Brand Ink & Blue Accent (zero warm/yellow tokens) */
+  --pbj-paper: #D5D5D5;
+  --pbj-light: #F2F2F2;
+  --pbj-ink: #1A1A1A;
+  --pbj-blue: #2A5C8A;
+  --pbj-blue-deep: #1E4467;
+
+  /* Typography */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Reusable Sitewide Photo Grade: Neutral High-Contrast B&W + Subtle Film Grain */
+  --pbj-photo-grade: url("#pbj-bw-grain");
+
+  /* Unified Upward Scroll Transform Tokens (eased via rAF in hero-parallax.js) */
+  --scroll-type-y: 0px;
+  --scroll-photo-a-y: 0px;
+  --scroll-photo-b-y: 0px;
+  --scroll-photo-c-y: 0px;
+  --scroll-tagline-y: 0px;
+  --scroll-cta-y: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--pbj-paper);
+  color: var(--pbj-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: transparent;
+  color: var(--pbj-ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Visually hidden SVG defs kept in layout tree so filter & clipPath URLs resolve cleanly */
+.pbj-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__clip-glyph {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   FIXED FULL-VIEWPORT bg-3 BACKGROUND (iOS Safari safe; no tint, no overlay)
+   ========================================================================== */
+.page-bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--pbj-paper);
+  background-image: url("../assets/images/bg-3.jpg");
+  background-image: image-set(
+    url("../assets/images/bg-3.webp") type("image/webp"),
+    url("../assets/images/bg-3.jpg") type("image/jpeg")
+  );
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+/* Base Sitewide B&W + Grain Grade with Per-Block Darkening for Drastic Letter Pop */
+.pbj-photo-grade {
+  filter: var(--pbj-photo-grade);
+}
+
+/* Block A (daytime outdoor crowd): substantially darkened so bright negative "PAUL" pops instantly */
+.hero__photo-img--a.pbj-photo-grade {
+  filter: var(--pbj-photo-grade) brightness(0.54) contrast(1.34);
+}
+
+/* Block B (Paul cut-out): moderately deepened shadows/midtones for sharper "B A R" pop */
+.hero__photo-img--b.pbj-photo-grade {
+  filter: var(--pbj-photo-grade) brightness(0.82) contrast(1.18);
+}
+
+/* Block C (spotlight): moderately deepened stage shadows behind solid blue "JR." */
+.hero__photo-img--c.pbj-photo-grade {
+  filter: var(--pbj-photo-grade) brightness(0.76) contrast(1.22);
+}
+
+/* Drastic High-Contrast Bright Negative Copies clipped to "PAUL" & "BARNES" letter shapes */
+.pbj-photo-negative {
+  filter: grayscale(1) invert(1) contrast(2.35) brightness(1.25);
+}
+
+/* Block A negative: darken daytime highlights BEFORE inverting so letters read as crisp bright white shapes with crowd detail inside */
+.pbj-photo-negative--a {
+  filter: grayscale(1) brightness(0.58) invert(1) contrast(1.9) brightness(1.24);
+}
+
+/* Paul negative: blazing near-white negative with crisp darkroom shoulder/arm/stick detail inside "B A R" */
+.pbj-photo-negative--paul {
+  filter: grayscale(1) invert(1) contrast(2.45) brightness(1.30);
+}
+
+/* Accessibility Skip Link (neutral off-white on near-black) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  background: var(--pbj-ink);
+  color: var(--pbj-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   HEADERLESS FIXED TOP NAV + NEUTRAL COLOR-SPLITTING PBJ LOGO
+   - Pure #FFFFFF pbj-logo-light.svg + mix-blend-mode: difference yields clean
+     neutral dark charcoal over bg-3 and crisp neutral off-white over dark
+     photos/Paul/letters — zero yellow cast.
+   ========================================================================== */
+.site-header {
+  display: contents;
+}
+
+.site-brand {
+  position: fixed;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+  mix-blend-mode: difference;
+}
+
+.site-brand:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.site-brand__logo {
+  width: 77px;
+  height: auto;
+}
+
+/* Strict 16px tracked-caps Raleway label floating directly on page */
+.site-header__role {
+  position: fixed;
+  top: 1.5rem;
+  right: 0.85rem;
+  z-index: 30;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   HERO CANVAS — MOBILE-FIRST (390px baseline; transparent over fixed bg-3)
+   ========================================================================== */
+#hero-main {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Empty scroll runway so hero scrolls naturally off-screen over fixed bg-3 */
+.hero-scroll-runway {
+  height: 100svh;
+  min-height: 860px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SINGLE H1 (display: contents): PAUL & BARNES at z:1; JR. SOLID BLUE at z:4
+   ========================================================================== */
+.hero__name {
+  display: contents;
+  margin: 0;
+  padding: 0;
+}
+
+.hero__line-row {
+  position: absolute;
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(4.4rem, 20.5vw, 5.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--pbj-ink);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, var(--scroll-type-y), 0);
+}
+
+/* Invisible baseline probe inside PAUL & BARNES so SVG clipPath matches baseline to 0.00px */
+.hero__baseline-probe {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+/* PAUL (z:1 behind Block A) */
+.hero__line-row--1 {
+  z-index: 1;
+  top: 162px;
+  right: 4vw;
+  letter-spacing: 0.02em;
+}
+
+/* BARNES (z:1 behind Paul cut-out; overlapping portions replaced by drastic Layer 3 negative photo) */
+.hero__line-row--2 {
+  z-index: 1;
+  top: 234px;
+  left: -8px;
+}
+
+/* JR. (z:4 SOLID DEEP BLUE ON TOP OF EVERY PHOTO, ZERO SPLIT) */
+.hero__line-row--3 {
+  z-index: 4;
+  top: 306px;
+  left: 50vw;
+  color: var(--pbj-blue);
+}
+
+/* ==========================================================================
+   LAYER 2 (Base Photos, z:2) & LAYER 3 (Letter-Clipped Negative Photos, z:3)
+   ========================================================================== */
+.hero__photos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__negative-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: url("#hero-letters-clip");
+}
+
+.hero__photo-block {
+  margin: 0;
+  position: absolute;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #141414;
+  will-change: transform;
+}
+
+/* Transparent cut-out container for Paul: zero dark box background */
+.hero__photo-block--cutout {
+  background-color: transparent;
+  overflow: visible;
+}
+
+.hero__photo-block picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Block A (+20% mobile: 58.1vw x 137px): sits beneath role label (>= 32px), right of "P" so "P" stays solid black while "A/U/L" invert */
+.hero__photo-block--a {
+  top: 80px;
+  left: 52vw;
+  right: auto;
+  width: 58.1vw;
+  height: 137px;
+  transform: translate3d(0, var(--scroll-photo-a-y), 0);
+}
+
+.hero__photo-img--a {
+  object-position: 50% 60%;
+}
+
+/* Block B (Full transparent cut-out of Paul with both drumsticks, anchored left) */
+.hero__photo-block--b {
+  top: 138px;
+  left: -14px;
+  width: 58vw;
+  height: auto;
+  aspect-ratio: 1095 / 1363;
+  transform: translate3d(0, var(--scroll-photo-b-y), 0);
+}
+
+.hero__photo-img--b {
+  object-fit: contain;
+  object-position: top left;
+  transform: none;
+}
+
+/* Block C (+20% mobile: 44.9vw x 127px): darkened spotlight behind solid blue "JR." */
+.hero__photo-block--c {
+  top: 342px;
+  right: 2vw;
+  width: 44.9vw;
+  height: 127px;
+  transform: translate3d(0, var(--scroll-photo-c-y), 0);
+}
+
+.hero__photo-img--c {
+  object-position: 92% 16%;
+  transform: scale(1.48);
+  transform-origin: 94% 16%;
+}
+
+/* ==========================================================================
+   HANDWRITTEN SETLIST CTA ("Book Paul" in Great Vibes #2A5C8A)
+   - Moves strictly with Paul's cut-out (--scroll-cta-y === --scroll-photo-b-y)
+   ========================================================================== */
+@keyframes setlist-underline-draw {
+  0% {
+    stroke-dashoffset: 250;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero__cta-setlist {
+  position: absolute;
+  z-index: 6;
+  top: 472px;
+  left: 1.25rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem 0.35rem;
+  color: var(--pbj-blue);
+  text-decoration: none;
+  will-change: transform;
+  transform: translate3d(0, var(--scroll-cta-y), 0) rotate(-4deg);
+  transition: color 180ms ease;
+}
+
+.hero__cta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hero__cta-text {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9.8vw, 2.5rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.hero__cta-arrow {
+  width: 28px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: -0.15rem;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__cta-underline {
+  width: 96%;
+  height: 14px;
+  margin-top: -0.35rem;
+  overflow: visible;
+}
+
+.hero__cta-underline-path {
+  stroke-dasharray: 250;
+  stroke-dashoffset: 0;
+}
+
+.hero__cta-setlist:hover,
+.hero__cta-setlist:focus-visible {
+  color: var(--pbj-blue-deep);
+}
+
+.hero__cta-setlist:hover .hero__cta-underline-path,
+.hero__cta-setlist:focus-visible .hero__cta-underline-path {
+  animation: setlist-underline-draw 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero__cta-setlist:hover .hero__cta-arrow,
+.hero__cta-setlist:focus-visible .hero__cta-arrow {
+  transform: translate3d(4px, -3px, 0) rotate(4deg);
+}
+
+.hero__cta-setlist:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   TAGLINE — Mobile 390px horizontal fallback (FLAG: vertical spine collides
+   with right-edge type/photos on 390px, so renders cleanly horizontally here)
+   ========================================================================== */
+.hero__tagline {
+  margin: 0;
+  position: absolute;
+  z-index: 5;
+  top: 564px;
+  left: 1.25rem;
+  right: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  text-align: left;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, var(--scroll-tagline-y), 0);
+}
+
+/* ==========================================================================
+   TABLET (768px - 1023px) — Vertical Spine Along Right Edge
+   ========================================================================== */
+@media (min-width: 768px) {
+  .site-brand {
+    top: 1.15rem;
+    left: 2.25rem;
+  }
+
+  .site-brand__logo {
+    width: 96px;
+  }
+
+  .site-header__role {
+    top: 1.8rem;
+    right: 2.25rem;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero {
+    height: 840px;
+  }
+
+  .hero__line-row {
+    font-size: clamp(7.2rem, 15.5vw, 9.6rem);
+    line-height: 0.85;
+  }
+
+  .hero__line-row--1 {
+    top: 152px;
+    right: 11vw;
+    letter-spacing: 0.04em;
+  }
+
+  .hero__line-row--2 {
+    top: 278px;
+    left: -14px;
+  }
+
+  .hero__line-row--3 {
+    top: 404px;
+    left: 40vw;
+  }
+
+  /* Block A (+30% size kept): sits beneath single-line role label (>= 32px) and clear of vertical tagline (>= 24px) */
+  .hero__photo-block--a {
+    top: 86px;
+    left: auto;
+    right: 72px;
+    width: 44.3vw;
+    height: 222px;
+  }
+
+  .hero__photo-block--b {
+    top: 120px;
+    left: -18px;
+    width: 38vw;
+    height: auto;
+    aspect-ratio: 1095 / 1363;
+  }
+
+  /* +30% bigger on tablet (grows right & downward beside solid blue JR.) */
+  .hero__photo-block--c {
+    top: 448px;
+    left: 46vw;
+    right: auto;
+    width: 31.5vw;
+    height: 189px;
+  }
+
+  .hero__cta-setlist {
+    top: 465px;
+    left: 16vw;
+  }
+
+  .hero__cta-text {
+    font-size: clamp(2.85rem, 4.8vw, 3.35rem);
+  }
+
+  .hero__cta-arrow {
+    width: 32px;
+    height: 25px;
+  }
+
+  /* Vertical gig-poster spine along right edge (reading bottom-to-top, 16px tracked caps) */
+  .hero__tagline {
+    top: 50%;
+    left: auto;
+    right: 28px;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    transform: translate3d(0, calc(-50% + var(--scroll-tagline-y)), 0) rotate(180deg);
+  }
+}
+
+/* ==========================================================================
+   DESKTOP (1024px - 1920px+) — +10% Blocks A & C, Vertical Spine Right Edge
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .site-brand {
+    top: 1.25rem;
+    left: 2.25rem;
+  }
+
+  .site-brand__logo {
+    width: 101px;
+  }
+
+  .site-header__role {
+    top: 1.8rem;
+    right: 4.5rem;
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .hero {
+    height: 860px;
+  }
+
+  .hero__line-row {
+    font-size: clamp(8.5rem, 13.2vw, 12.6rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__line-row--1 {
+    top: 170px;
+    left: 38vw;
+    right: auto;
+    letter-spacing: 0.05em;
+  }
+
+  .hero__line-row--2 {
+    top: 328px;
+    left: -18px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__line-row--3 {
+    top: 486px;
+    left: 41vw;
+    letter-spacing: 0.02em;
+  }
+
+  /* Block A (current 40vw x 281px size kept): sits beneath single-line role label (>= 32px), left edge right of "P" between "P" and "A", clear of vertical tagline (>= 24px) */
+  .hero__photo-block--a {
+    top: 86px;
+    left: calc(38vw + 0.74 * clamp(8.5rem, 13.2vw, 12.6rem));
+    right: auto;
+    width: 40vw;
+    height: auto;
+    aspect-ratio: 443.52 / 216;
+  }
+
+  .hero__photo-block--b {
+    top: 120px;
+    left: -1.5vw;
+    width: 31vw;
+    height: auto;
+    aspect-ratio: 1095 / 1363;
+  }
+
+  /* Block C (+30% bigger: 22.16vw x 212px at 1440px, exact 1.506:1 aspect ratio; grows right & down beside solid blue JR.) */
+  .hero__photo-block--c {
+    top: 528px;
+    left: 48vw;
+    right: auto;
+    width: 22.16vw;
+    height: auto;
+    aspect-ratio: 245.52 / 163;
+  }
+
+  /* At 1024-1279px where Block A pulls left for header clearance, sit cleanly right beside Paul's lower sticks below BARNES & clear of JR. */
+  .hero__cta-setlist {
+    top: 492px;
+    left: 14.5vw;
+  }
+
+  .hero__cta-text {
+    font-size: clamp(3rem, 3.6vw, 3.75rem);
+  }
+
+  .hero__cta-arrow {
+    width: 34px;
+    height: 26px;
+  }
+
+  .hero__cta-underline {
+    height: 16px;
+  }
+
+  /* Gig-poster spine tagline: 32px in from right edge, vertically centered, reading bottom-to-top */
+  .hero__tagline {
+    top: 50%;
+    left: auto;
+    right: 32px;
+    font-size: 1rem;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translate3d(0, calc(-50% + var(--scroll-tagline-y)), 0) rotate(180deg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-brand {
+    left: 2.75rem;
+  }
+
+  .hero__cta-setlist {
+    top: 215px;
+    left: 19.2vw;
+  }
+
+  .hero__tagline {
+    right: 32px;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Zero scroll movement; static underline shown without animation
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero__line-row,
+  .hero__photo-block {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .hero__tagline {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero__tagline {
+      transform: translateY(-50%) rotate(180deg) !important;
+    }
+  }
+
+  .hero__cta-setlist {
+    transform: rotate(-4deg) !important;
+    will-change: auto;
+  }
+
+  .hero__cta-underline-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .hero__cta-setlist,
+  .hero__cta-arrow {
+    transition: none;
+  }
+}
