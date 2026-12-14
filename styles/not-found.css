@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Paul Barnes Jr. — 404 Page Stylesheet (not-found.css)
+   Depends on shared base.css for fonts, palette tokens, fixed bg-3, header,
+   navigation overlay, handwritten CTA (.pbj-cta), and footer.
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+#not-found-main {
+  position: relative;
+  z-index: 1;
+}
+
+.not-found {
+  min-height: calc(100svh - 320px);
+  padding: 6.75rem 1.25rem 3.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.not-found__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.not-found__code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(6.5rem, 34vw, 9.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.03em;
+  color: var(--pbj-ink);
+}
+
+.not-found__message {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--pbj-ink);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .not-found {
+    padding: 7.5rem 8vw 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .not-found {
+    min-height: 70vh;
+    padding: 6.75rem 8vw 3.5rem;
+  }
+
+  .not-found__inner {
+    gap: 1.5rem;
+  }
+
+  .not-found__code {
+    font-size: 22vw;
+    line-height: 0.82;
+  }
+
+  .not-found__message {
+    font-size: 20px;
+  }
+
+  .not-found__actions {
+    gap: 1.25rem 3.5rem;
+    margin-top: 0.75rem;
+  }
+}

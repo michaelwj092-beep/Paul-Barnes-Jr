@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Privacy Policy Page Stylesheet (privacy.css)
+   Depends on shared base.css for fonts, palette tokens, fixed bg-3, header,
+   navigation overlay, and footer. No images, no dark section.
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+#privacy-main {
+  position: relative;
+  z-index: 1;
+}
+
+.privacy-doc {
+  padding: 6.5rem 1.25rem 4.5rem;
+}
+
+.privacy-doc__inner {
+  max-width: 720px;
+}
+
+.privacy-doc__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.15rem, 9.8vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+}
+
+.privacy-doc__effective {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--pbj-ink);
+}
+
+.privacy-doc__heading {
+  margin: 48px 0 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pbj-blue);
+}
+
+.privacy-doc__body {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--pbj-ink);
+}
+
+.privacy-doc__body:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-doc__placeholder {
+  font-weight: 600;
+  color: var(--pbj-blue);
+}
+
+.privacy-doc__link {
+  color: var(--pbj-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.privacy-doc__link:hover,
+.privacy-doc__link:focus-visible {
+  color: var(--pbj-blue-deep);
+}
+
+.privacy-doc__link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .privacy-doc {
+    padding: 7.5rem 8vw 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .privacy-doc {
+    padding: 8rem 8vw 5.5rem;
+  }
+
+  .privacy-doc__title {
+    font-size: 6vw;
+    line-height: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-doc__link {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,683 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Shared Sitewide Foundation (base.css)
+   Shared across Homepage, Availability (/booking), and all future pages:
+   - Self-hosted fonts (Cinzel Black, Great Vibes, Raleway)
+   - Brand tokens (#D5D5D5 bg-3 paper, #1A1A1A ink, #FFFFFF, #2A5C8A blue, #111111 dark)
+   - Fixed full-viewport bg-3 paper background (iOS Safari safe)
+   - Reusable sitewide B&W + subtle film grain photo grade (.pbj-photo-grade)
+   - Pinned header (color-flipping PBJ logo, role label, MENU button)
+   - Full-screen #111111 navigation overlay (focus-trapped, Esc closes)
+   - Handwritten setlist CTA component (Great Vibes + hand-drawn underline & arrow)
+   - Shared editorial footer (dark PBJ logo, "Book Paul" CTA, social links, legal)
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-900-latin.woff2") format("woff2"),
+       url("../assets/fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../assets/fonts/great-vibes-latin.woff2") format("woff2"),
+       url("../assets/fonts/GreatVibes-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../assets/fonts/raleway-variable-latin.woff2") format("woff2"),
+       url("../assets/fonts/Raleway-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Palette (neutral bg-3 paper, near-black ink, deep blue accent, dark stage #111111) */
+  --pbj-paper: #D5D5D5;
+  --pbj-light: #F2F2F2;
+  --pbj-ink: #1A1A1A;
+  --pbj-dark: #111111;
+  --pbj-blue: #2A5C8A;
+  --pbj-blue-deep: #1E4467;
+  --pbj-blue-on-dark: #5B99D1;
+
+  /* Typography */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Reusable Sitewide Photo Grade: GPU-accelerated High-Contrast B&W (paired with tiled film-grain.png overlay) */
+  --pbj-photo-grade: grayscale(1) contrast(1.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--pbj-paper);
+  color: var(--pbj-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: transparent;
+  color: var(--pbj-ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Visually hidden SVG defs kept in layout tree so filter & clipPath URLs resolve cleanly */
+.pbj-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   FIXED FULL-VIEWPORT bg-3 BACKGROUND (iOS Safari safe; no tint, no overlay)
+   ========================================================================== */
+.page-bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--pbj-paper);
+  background-image: url("../assets/images/bg-3.jpg");
+  background-image: image-set(
+    url("../assets/images/bg-3-mobile.webp") type("image/webp"),
+    url("../assets/images/bg-3.jpg") type("image/jpeg")
+  );
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+@media (min-width: 768px) {
+  .page-bg-fixed {
+    background-image: image-set(
+      url("../assets/images/bg-3.webp") type("image/webp"),
+      url("../assets/images/bg-3.jpg") type("image/jpeg")
+    );
+  }
+}
+
+/* Reusable Sitewide B&W + Subtle Film Grain Photo Grade (GPU-fast) */
+.pbj-photo-grade {
+  filter: var(--pbj-photo-grade);
+}
+
+/* Lightweight GPU subtle monochrome film-grain overlay across framed photos */
+.hero__photo-block--a::after,
+.hero__photo-block--c::after,
+.tour-log__photo-frame::after,
+.lights-down__stage::after,
+.booking-header__photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/film-grain.png");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  mix-blend-mode: soft-light;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  background: var(--pbj-ink);
+  color: var(--pbj-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   SHARED PINNED HEADER (Logo with Difference Color Flip, Role Label, MENU)
+   ========================================================================== */
+.site-header {
+  display: contents;
+}
+
+.site-brand {
+  position: fixed;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+  mix-blend-mode: difference;
+}
+
+.site-brand:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.site-brand__logo {
+  width: 77px;
+  height: auto;
+}
+
+/* Hidden on mobile (< 1024px) where MENU replaces it; visible side-by-side on desktop */
+.site-header__role {
+  display: none;
+  position: fixed;
+  top: 1.8rem;
+  right: 7.5rem;
+  z-index: 30;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  mix-blend-mode: difference;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.site-menu-btn {
+  position: fixed;
+  top: 0.9rem;
+  right: 0.85rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  mix-blend-mode: difference;
+  cursor: pointer;
+}
+
+.site-menu-btn:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .site-brand {
+    top: 1.15rem;
+    left: 2.25rem;
+  }
+
+  .site-brand__logo {
+    width: 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-brand {
+    top: 1.25rem;
+    left: 2.25rem;
+  }
+
+  .site-brand__logo {
+    width: 101px;
+  }
+
+  .site-header__role {
+    display: block;
+  }
+
+  .site-menu-btn {
+    top: 1.05rem;
+    right: 2rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-brand {
+    left: 2.75rem;
+  }
+}
+
+/* ==========================================================================
+   SHARED FULL-SCREEN #111111 NAVIGATION OVERLAY
+   ========================================================================== */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--pbj-dark);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 1.5rem 3rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+
+.nav-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 240ms ease, visibility 0s linear 0s;
+}
+
+.nav-overlay__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.nav-overlay__close:hover,
+.nav-overlay__close:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.nav-overlay__close:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.nav-overlay__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.nav-overlay__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.nav-overlay__link:hover,
+.nav-overlay__link:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.nav-overlay__link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+}
+
+@media (min-width: 1024px) {
+  .nav-overlay {
+    padding: 6rem 6vw 4rem;
+  }
+
+  .nav-overlay__close {
+    top: 1.05rem;
+    right: 2rem;
+  }
+
+  .nav-overlay__list {
+    gap: 0.65rem;
+  }
+
+  .nav-overlay__link {
+    font-size: 6vw;
+    line-height: 1.02;
+  }
+}
+
+/* ==========================================================================
+   SHARED HANDWRITTEN SETLIST CTA COMPONENT (Great Vibes + Underline + Arrow)
+   ========================================================================== */
+@keyframes setlist-underline-draw {
+  0% {
+    stroke-dashoffset: 250;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pbj-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem 0.35rem;
+  color: var(--pbj-blue);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.pbj-cta:hover,
+.pbj-cta:focus-visible {
+  color: var(--pbj-blue-deep);
+}
+
+.pbj-cta:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.hero__cta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pbj-cta__text {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .pbj-cta__text {
+    font-size: 48px;
+  }
+}
+
+.hero__cta-arrow {
+  width: 28px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: -0.15rem;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__cta-underline {
+  width: 96%;
+  height: 14px;
+  margin-top: -0.35rem;
+  overflow: visible;
+}
+
+.hero__cta-underline-path {
+  stroke-dasharray: 250;
+  stroke-dashoffset: 0;
+}
+
+.pbj-cta:hover .hero__cta-underline-path,
+.pbj-cta:focus-visible .hero__cta-underline-path {
+  animation: setlist-underline-draw 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pbj-cta:hover .hero__cta-arrow,
+.pbj-cta:focus-visible .hero__cta-arrow {
+  transform: translate3d(4px, -3px, 0) rotate(4deg);
+}
+
+/* ==========================================================================
+   SHARED FOOTER (On fixed bg-3, ~30vh desktop, no 3-column link grid)
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: var(--pbj-ink);
+  border-top: 1px solid rgba(26, 26, 26, 0.22);
+  padding: 2.75rem 1.25rem 2rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.site-footer__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.site-footer__brand:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.site-footer__logo {
+  width: 96px;
+  height: auto;
+  display: block;
+}
+
+.site-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  color: var(--pbj-blue);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-footer__cta:hover,
+.site-footer__cta:focus-visible {
+  color: var(--pbj-blue-deep);
+}
+
+.site-footer__cta:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+}
+
+.site-footer__socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-footer__social-link:hover,
+.site-footer__social-link:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.site-footer__social-link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #5A5A5A;
+}
+
+.site-footer__copyright {
+  margin: 0;
+}
+
+.site-footer__privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #5A5A5A;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-footer__privacy:hover,
+.site-footer__privacy:focus-visible {
+  color: var(--pbj-ink);
+  text-decoration: underline;
+}
+
+.site-footer__privacy:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    min-height: 30vh;
+    padding: 3rem 4vw 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .site-footer__inner {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 1.25rem;
+  }
+
+  .site-footer__brand {
+    justify-self: start;
+  }
+
+  .site-footer__cta {
+    justify-self: center;
+  }
+
+  .site-footer__logo {
+    width: 108px;
+  }
+
+  .site-footer__socials {
+    justify-self: end;
+    justify-content: flex-end;
+    gap: 0.5rem 2rem;
+  }
+}
+
+/* ==========================================================================
+   SHARED REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .nav-overlay,
+  .pbj-cta,
+  .site-footer__cta,
+  .site-footer__social-link,
+  .site-footer__privacy {
+    transition: none !important;
+  }
+
+  .pbj-cta .hero__cta-underline-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pbj-cta .hero__cta-arrow {
+    transform: none !important;
+  }
+}

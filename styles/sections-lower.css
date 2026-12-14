@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Lower Homepage Sections (Section 3 + Press Strip)
+   Nav menu, overlay, footer, and base tokens live in shared base.css.
+   Standards: IDC A2, B1 (Expressive), A1 | Mobile-First (390px baseline)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SECTION 3: "LIGHTS DOWN" (SERVICES)
+   - Solid #111111 dark band covering fixed bg-3 for this section only
+   - Mobile 390px: single column, photo on top (100% width, 4:5), list 30px
+     Cinzel, detail lines 16px, compact spacing (no gaps > 48px)
+   - Desktop 1440x900: exact 100vh, left 55% services (4.2vw, line-height 1.05,
+     8px item gap, 40px group gap), right 45% 30vw 4:5 photo + 52px white CTA
+   ========================================================================== */
+.lights-down {
+  position: relative;
+  z-index: 2;
+  background-color: #111111;
+  color: #FFFFFF;
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+.lights-down__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.lights-down__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8A8A8A;
+}
+
+.lights-down__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Mobile order: Photo frame on top (100% width, 4:5), Services list below */
+.lights-down__visual-col {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lights-down__list-col {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Photo Crossfade Stage (4:5 aspect ratio, sitewide B&W + grain grade) */
+.lights-down__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #0A0A0A;
+}
+
+.lights-down__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.lights-down__slide.is-active {
+  opacity: 1;
+}
+
+.lights-down__slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lights-down__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Per-service focal crops (Paul clear subject, band logos cropped out) */
+.lights-down__img--tours {
+  object-position: 86% 18%;
+  transform: scale(1.32);
+  transform-origin: 88% 16%;
+}
+
+.lights-down__img--gigs {
+  object-position: 56% 14%;
+  transform: scale(1.68);
+  transform-origin: 56% 10%;
+}
+
+.lights-down__img--worship {
+  object-position: 42% 38%;
+}
+
+.lights-down__img--studio {
+  object-position: 52% 24%;
+}
+
+.lights-down__img--writing {
+  object-position: 64% 14%;
+  transform: scale(1.68);
+  transform-origin: 66% 10%;
+}
+
+.lights-down__img--lessons {
+  object-position: 56% 24%;
+}
+
+.lights-down__img--mentorship {
+  object-position: 55% 15%;
+  filter: var(--pbj-photo-grade) brightness(1.18) contrast(1.04);
+}
+
+/* Services Groups */
+.lights-down__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.lights-down__group + .lights-down__group {
+  margin-top: 32px;
+}
+
+.lights-down__group-label {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pbj-blue-on-dark);
+}
+
+.lights-down__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lights-down__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.lights-down__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #3A3A3A;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 200ms ease;
+}
+
+.lights-down__trigger:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.lights-down__item.is-active .lights-down__trigger {
+  color: #FFFFFF;
+}
+
+.lights-down__detail {
+  margin: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #BFBFBF;
+  transition: opacity 220ms ease, max-height 220ms ease, margin-top 220ms ease;
+}
+
+.lights-down__item.is-active .lights-down__detail {
+  margin-top: 4px;
+  max-height: 4.5rem;
+  opacity: 1;
+}
+
+/* Bottom-Right Great Vibes "Book Paul" CTA (same hand-drawn underline + arrow as hero) */
+.lights-down__cta-wrap {
+  order: 3;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.5rem;
+}
+
+.lights-down__cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem 0.35rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.lights-down__cta:hover,
+.lights-down__cta:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.lights-down__cta:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.lights-down__cta .hero__cta-text {
+  font-size: 44px;
+}
+
+.lights-down__cta:hover .hero__cta-underline-path,
+.lights-down__cta:focus-visible .hero__cta-underline-path {
+  animation: setlist-underline-draw 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lights-down__cta:hover .hero__cta-arrow,
+.lights-down__cta:focus-visible .hero__cta-arrow {
+  transform: translate3d(4px, -3px, 0) rotate(4deg);
+}
+
+/* Desktop (>= 1024px): Exact 100vh, Left 55% List / Right 45% 30vw 4:5 Photo */
+@media (min-width: 1024px) {
+  .lights-down {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    max-height: 100vh;
+    padding: 0 4vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .lights-down__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    gap: 0;
+  }
+
+  .lights-down__kicker {
+    position: absolute;
+    top: 9.5vh;
+    left: 0;
+    z-index: 3;
+  }
+
+  .lights-down__grid {
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    gap: 0;
+  }
+
+  .lights-down__list-col {
+    order: 1;
+    flex: 0 0 55%;
+    width: 55%;
+    padding-top: 7.5vh;
+    padding-right: 2vw;
+    justify-content: center;
+  }
+
+  .lights-down__visual-col {
+    order: 2;
+    flex: 0 0 45%;
+    width: 45%;
+    height: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2vh;
+  }
+
+  .lights-down__stage {
+    width: 30vw;
+    aspect-ratio: 4 / 5;
+    max-height: 64vh;
+  }
+
+  .lights-down__group + .lights-down__group {
+    margin-top: 40px;
+  }
+
+  .lights-down__group-label {
+    margin-bottom: 10px;
+  }
+
+  .lights-down__list {
+    gap: 8px;
+  }
+
+  .lights-down__trigger {
+    font-size: 4.2vw;
+    line-height: 1.05;
+    min-height: 0;
+    white-space: nowrap;
+  }
+
+  .lights-down__detail {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .lights-down__item.is-active .lights-down__detail {
+    margin-top: 4px;
+    max-height: 2.2rem;
+  }
+
+  .lights-down__cta-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 2.2rem;
+    margin: 0;
+    z-index: 4;
+  }
+
+  .lights-down__cta .hero__cta-text {
+    font-size: 52px;
+  }
+}
+
+/* ==========================================================================
+   3. PRESS STRIP ("AS HEARD ON")
+   - Directly after Section 3, back on fixed bg-3 paper
+   - Desktop ~40vh; two 3vw Cinzel Black links + row of 3 16:9 placeholders
+   ========================================================================== */
+.press-strip {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: var(--pbj-ink);
+  padding: 3.5rem 1.25rem 3.25rem;
+}
+
+.press-strip__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.press-strip__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pbj-blue);
+}
+
+.press-strip__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.press-strip__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 6.8vw, 2.25rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.press-strip__link:hover,
+.press-strip__link:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.press-strip__link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+/* 3 Placeholder Slots (16:9, thin #1A1A1A outline, 16px Raleway) */
+.press-strip__comments {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.press-strip__slot {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--pbj-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--pbj-ink);
+  background: rgba(242, 242, 242, 0.22);
+}
+
+@media (min-width: 1024px) {
+  .press-strip {
+    min-height: 40vh;
+    padding: 2.75rem 4vw 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .press-strip__inner {
+    width: 100%;
+    gap: 1.25rem;
+  }
+
+  .press-strip__links {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3vw;
+  }
+
+  .press-strip__link {
+    font-size: 3vw;
+    line-height: 1.05;
+  }
+
+  .press-strip__comments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2vw;
+    margin-top: 0.5rem;
+    max-width: 72vw;
+  }
+
+  .press-strip__slot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION — Instant Photo Swaps & Zero Animations
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .lights-down__slide,
+  .lights-down__trigger,
+  .lights-down__detail,
+  .lights-down__cta,
+  .press-strip__link {
+    transition: none !important;
+  }
+
+  .lights-down__cta .hero__cta-underline-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .lights-down__cta .hero__cta-arrow {
+    transform: none !important;
+  }
+}

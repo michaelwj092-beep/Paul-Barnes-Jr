@@ -3,49 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Paul Barnes Jr. | Booking</title>
-  <link rel="stylesheet" href="../styles/hero.css">
-  <style>
-    .booking-placeholder {
-      min-height: 100svh;
-      padding: 6.5rem 1.5rem 3rem;
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .booking-placeholder h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(2.25rem, 7vw, 4rem);
-      line-height: 1;
-      color: var(--pbj-ink);
-    }
-    .booking-placeholder p {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--pbj-ink);
-    }
-    .booking-placeholder a {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--pbj-blue);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-  </style>
+  <title>Availability &amp; Booking | Paul Barnes Jr., Touring Drummer</title>
+  <meta name="description" content="Availability for Paul Barnes Jr.: tours, gigs, worship services, studio sessions, writing sessions, drum lessons at $80 per hour, and musician mentorship.">
+  <link rel="canonical" href="https://paulbarnesjr.com/booking/">
+
+  <!-- Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A1A1A">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Availability &amp; Booking | Paul Barnes Jr., Touring Drummer">
+  <meta property="og:description" content="Availability for Paul Barnes Jr.: tours, gigs, worship services, studio sessions, writing sessions, drum lessons at $80 per hour, and musician mentorship.">
+  <meta property="og:image" content="https://paulbarnesjr.com/assets/og/og-default.jpg">
+  <meta property="og:url" content="https://paulbarnesjr.com/booking/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Availability &amp; Booking | Paul Barnes Jr., Touring Drummer">
+  <meta name="twitter:description" content="Availability for Paul Barnes Jr.: tours, gigs, worship services, studio sessions, writing sessions, drum lessons at $80 per hour, and musician mentorship.">
+  <meta name="twitter:image" content="https://paulbarnesjr.com/assets/og/og-default.jpg">
+
+  <!-- Preload critical self-hosted WOFF2 fonts & responsive header LCP photo -->
+  <link rel="preload" href="../assets/fonts/cinzel-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/raleway-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset="../assets/images/hard-rock-louder-than-life-poster-1x.webp 540w, ../assets/images/hard-rock-louder-than-life-poster-m.webp 720w, ../assets/images/hard-rock-louder-than-life-poster-2x.webp 1080w"
+    imagesizes="(max-width: 767px) 92vw, 32vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/booking.css">
 </head>
 <body>
-  <main class="booking-placeholder">
-    <h1>BOOKING</h1>
-    <p>[BOOKING PAGE: placeholder awaiting Google Form embed]</p>
-    <a href="../">Back to homepage hero</a>
+  <a class="skip-link" href="#booking-main">Skip to main content</a>
+
+  <!-- FIXED full-viewport bg-3 paper background (shared) -->
+  <div class="page-bg-fixed" aria-hidden="true"></div>
+
+  <!-- Shared Pinned Top Navigation -->
+  <header class="site-header" id="site-header">
+    <a class="site-brand" href="/" aria-label="Paul Barnes Jr. home">
+      <img
+        class="site-brand__logo"
+        src="../assets/brand/pbj-logo-light.svg"
+        alt="PBJ Paul Barnes Jr. logo"
+        width="101"
+        height="54"
+      >
+    </a>
+    <span class="site-header__role">Touring &amp; Session Drummer</span>
+    <button
+      type="button"
+      class="site-menu-btn"
+      data-menu-open
+      aria-expanded="false"
+      aria-controls="nav-overlay"
+    >Menu</button>
+  </header>
+
+  <!-- Shared Full-Screen #111111 Navigation Overlay -->
+  <div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+    <button type="button" class="nav-overlay__close" data-menu-close>Close</button>
+    <nav aria-label="Primary">
+      <ul class="nav-overlay__list">
+        <li><a class="nav-overlay__link" href="/">Home</a></li>
+        <li><a class="nav-overlay__link" href="/portfolio">Portfolio</a></li>
+        <li><a class="nav-overlay__link" href="/booking" aria-current="page">Availability</a></li>
+        <li><a class="nav-overlay__link" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="booking-main">
+    <!-- 1. PAGE HEADER -->
+    <section class="booking-header" id="booking-header" aria-labelledby="booking-heading">
+      <div class="booking-header__inner">
+        <div class="booking-header__text">
+          <h1 id="booking-heading" class="booking-header__title">Availability</h1>
+          <p class="booking-header__intro">Paul is available for tours, gigs, worship services, studio sessions, writing sessions, lessons, and musician mentorship.</p>
+        </div>
+
+        <figure class="booking-header__photo-wrap">
+          <picture>
+            <source
+              type="image/webp"
+              sizes="(max-width: 767px) 92vw, 32vw"
+              srcset="../assets/images/hard-rock-louder-than-life-poster-1x.webp 540w, ../assets/images/hard-rock-louder-than-life-poster-m.webp 720w, ../assets/images/hard-rock-louder-than-life-poster-2x.webp 1080w"
+            >
+            <img
+              class="booking-header__photo pbj-photo-grade"
+              src="../assets/images/hard-rock-louder-than-life-poster-1x.jpg"
+              sizes="(max-width: 767px) 92vw, 32vw"
+              srcset="../assets/images/hard-rock-louder-than-life-poster-1x.jpg 540w, ../assets/images/hard-rock-louder-than-life-poster-2x.jpg 1080w"
+              width="720"
+              height="1280"
+              alt="Paul Barnes Jr. playing drums live on a festival stage from side stage"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES + PRICING -->
+    <section class="booking-services" id="booking-services" aria-label="Services and pricing">
+      <ul class="booking-services__list">
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Tours</h2>
+          <p class="booking-services__detail">National and international touring. Custom pricing.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Gigs</h2>
+          <p class="booking-services__detail">Custom pricing.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Worship Services</h2>
+          <p class="booking-services__detail">Custom pricing.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Studio Sessions</h2>
+          <p class="booking-services__detail">Custom pricing.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Writing Sessions</h2>
+          <p class="booking-services__detail">Custom pricing.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Lessons</h2>
+          <p class="booking-services__detail">$80 per 60-minute session.</p>
+        </li>
+        <li class="booking-services__row">
+          <h2 class="booking-services__name">Musician Mentorship</h2>
+          <p class="booking-services__detail">Custom pricing.</p>
+        </li>
+      </ul>
+
+      <div class="booking-services__cta-wrap">
+        <a class="pbj-cta" href="/contact" aria-label="Contact Paul">
+          <span class="hero__cta-row">
+            <span class="pbj-cta__text">Contact Paul</span>
+            <svg class="hero__cta-arrow" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+              <path d="M4 24 C12 20, 21 14, 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M21 6 C25 6.5, 29 6, 33 5.5 C31 9.5, 30 13.5, 29.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <svg class="hero__cta-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path class="hero__cta-underline-path" d="M4 12 C42 7, 94 14, 146 9 C178 6, 200 10, 216 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. LESSONS (Dark #111111 Section) -->
+    <section class="booking-lessons" id="lessons" aria-labelledby="lessons-heading">
+      <div class="booking-lessons__inner">
+        <h2 id="lessons-heading" class="booking-lessons__heading">Lessons</h2>
+
+        <ul class="booking-lessons__facts">
+          <li class="booking-lessons__fact">Drums</li>
+          <li class="booking-lessons__fact">All levels</li>
+          <li class="booking-lessons__fact">All ages</li>
+          <li class="booking-lessons__fact">In person and Zoom</li>
+          <li class="booking-lessons__fact">In person at a studio or the student&rsquo;s home</li>
+          <li class="booking-lessons__fact">60 minutes</li>
+          <li class="booking-lessons__fact">$80 per session</li>
+        </ul>
+
+        <div class="booking-lessons__grid">
+          <!-- Google Calendar Appointment Schedule Embed Placeholder -->
+          <div class="booking-lessons__embed" aria-label="Lesson booking calendar placeholder">
+            <!-- EMBED: Replace this placeholder text with Paul's Google Calendar Appointment Schedule <iframe> embed code once configured on his business email (6-month availability window). -->
+            <span>Booking calendar coming soon</span>
+          </div>
+
+          <!-- Payment Column -->
+          <aside class="booking-lessons__payment" aria-labelledby="payment-heading">
+            <h3 id="payment-heading" class="booking-lessons__payment-heading">Payment</h3>
+            <p class="booking-lessons__payment-text">Zelle and Venmo accepted.</p>
+            <!-- PLACEHOLDER: Replace with Paul's Venmo QR image (220x220px) -->
+            <div class="booking-lessons__qr" aria-label="Venmo QR code placeholder">Venmo QR</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MENTORSHIP CALLOUT -->
+    <section class="booking-mentorship" id="booking-mentorship" aria-labelledby="mentorship-heading">
+      <div class="booking-mentorship__inner">
+        <h2 id="mentorship-heading" class="booking-mentorship__heading">Young musician looking for a mentor who knows the business?</h2>
+        <p class="booking-mentorship__copy">Paul offers mentorship for young and beginner musicians: the tricks of the trade and the ways of the business.</p>
+        <a class="pbj-cta" href="/contact" aria-label="Contact Paul">
+          <span class="hero__cta-row">
+            <span class="pbj-cta__text">Contact Paul</span>
+            <svg class="hero__cta-arrow" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+              <path d="M4 24 C12 20, 21 14, 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M21 6 C25 6.5, 29 6, 33 5.5 C31 9.5, 30 13.5, 29.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <svg class="hero__cta-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path class="hero__cta-underline-path" d="M4 12 C42 7, 94 14, 146 9 C178 6, 200 10, 216 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <!-- 5. SHARED FOOTER -->
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__main">
+        <a class="site-footer__brand" href="/" aria-label="Paul Barnes Jr. home">
+          <img
+            class="site-footer__logo"
+            src="../assets/brand/pbj-logo.svg"
+            alt="PBJ Paul Barnes Jr. logo"
+            width="108"
+            height="58"
+            loading="lazy"
+          >
+        </a>
+
+        <a class="site-footer__cta" href="/booking">Book Paul</a>
+
+        <ul class="site-footer__socials" aria-label="Social media">
+          <li><a class="site-footer__social-link" href="https://www.instagram.com/thepaulbarnesjr" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="site-footer__social-link" href="https://www.facebook.com/share/1BjC68WVwQ/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a class="site-footer__social-link" href="https://www.tiktok.com/@thepaulbarnesjr" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__legal">
+        <p class="site-footer__copyright">&copy; 2026 Paul Barnes Jr.</p>
+        <a class="site-footer__privacy" href="/privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/site.js" defer></script>
 </body>
 </html>

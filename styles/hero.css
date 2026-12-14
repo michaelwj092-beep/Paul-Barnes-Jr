@@ -1,57 +1,11 @@
 /* ==========================================================================
-   Paul Barnes Jr. — Homepage Hero Stylesheet (Refinement Batch)
-   1. Neutral #FFFFFF PBJ logo flip (mix-blend-mode: difference, zero yellow cast)
-   2. Zero leftover warm #EFE0C0 tones — all surfaces/fallbacks matched to bg-3 (#D5D5D5)
-   3. Darker base photos (substantially darker Block A, moderately darker B & C) +
-      high-contrast bright negative letter copies so "PAUL" & "BARNES" pop instantly
-   4. Blocks A & C scaled +10% with >= 32px clearance intact
-   5. Vertical gig-poster spine tagline along right edge (16px Raleway tracked caps
-      #1A1A1A reading bottom-to-top; clean horizontal fallback on 390px mobile)
-   6. Unified one-construct upward scroll (slowest -> quickest: Name -> Paul+CTA ->
-      Block C -> Block A, zero opposing motion, light rAF easing)
+   Paul Barnes Jr. — Homepage Hero Stylesheet (hero.css)
+   Depends on shared base.css for fonts, palette tokens, fixed bg-3, header,
+   footer, and .pbj-photo-grade.
    Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
    ========================================================================== */
 
-@font-face {
-  font-family: "Cinzel";
-  src: url("../assets/fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Great Vibes";
-  src: url("../assets/fonts/GreatVibes-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Raleway";
-  src: url("../assets/fonts/Raleway-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Neutral bg-3 Paper Palette + Paul Brand Ink & Blue Accent (zero warm/yellow tokens) */
-  --pbj-paper: #D5D5D5;
-  --pbj-light: #F2F2F2;
-  --pbj-ink: #1A1A1A;
-  --pbj-blue: #2A5C8A;
-  --pbj-blue-deep: #1E4467;
-
-  /* Typography */
-  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-script: "Great Vibes", cursive;
-  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  /* Reusable Sitewide Photo Grade: Neutral High-Contrast B&W + Subtle Film Grain */
-  --pbj-photo-grade: url("#pbj-bw-grain");
-
   /* Unified Upward Scroll Transform Tokens (eased via rAF in hero-parallax.js) */
   --scroll-type-y: 0px;
   --scroll-photo-a-y: 0px;
@@ -61,75 +15,10 @@
   --scroll-cta-y: 0px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background-color: var(--pbj-paper);
-  color: var(--pbj-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
-}
-
-body {
-  margin: 0;
-  background-color: transparent;
-  color: var(--pbj-ink);
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 1rem;
-  line-height: 1.5;
-  overflow-x: clip;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* Visually hidden SVG defs kept in layout tree so filter & clipPath URLs resolve cleanly */
-.pbj-svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .hero__clip-glyph {
   font-family: "Cinzel", Georgia, "Times New Roman", serif;
   font-weight: 900;
   text-transform: uppercase;
-}
-
-/* ==========================================================================
-   FIXED FULL-VIEWPORT bg-3 BACKGROUND (iOS Safari safe; no tint, no overlay)
-   ========================================================================== */
-.page-bg-fixed {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--pbj-paper);
-  background-image: url("../assets/images/bg-3.jpg");
-  background-image: image-set(
-    url("../assets/images/bg-3.webp") type("image/webp"),
-    url("../assets/images/bg-3.jpg") type("image/jpeg")
-  );
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transform: translateZ(0);
-}
-
-/* Base Sitewide B&W + Grain Grade with Per-Block Darkening for Drastic Letter Pop */
-.pbj-photo-grade {
-  filter: var(--pbj-photo-grade);
 }
 
 /* Block A (daytime outdoor crowd): substantially darkened so bright negative "PAUL" pops instantly */
@@ -160,73 +49,6 @@ img {
 /* Paul negative: blazing near-white negative with crisp darkroom shoulder/arm/stick detail inside "B A R" */
 .pbj-photo-negative--paul {
   filter: grayscale(1) invert(1) contrast(2.45) brightness(1.30);
-}
-
-/* Accessibility Skip Link (neutral off-white on near-black) */
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: 1rem;
-  z-index: 100;
-  padding: 0.75rem 1rem;
-  min-height: 44px;
-  background: var(--pbj-ink);
-  color: var(--pbj-light);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.skip-link:focus {
-  top: 0.75rem;
-}
-
-/* ==========================================================================
-   HEADERLESS FIXED TOP NAV + NEUTRAL COLOR-SPLITTING PBJ LOGO
-   - Pure #FFFFFF pbj-logo-light.svg + mix-blend-mode: difference yields clean
-     neutral dark charcoal over bg-3 and crisp neutral off-white over dark
-     photos/Paul/letters — zero yellow cast.
-   ========================================================================== */
-.site-header {
-  display: contents;
-}
-
-.site-brand {
-  position: fixed;
-  top: 0.85rem;
-  left: 0.85rem;
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  text-decoration: none;
-  mix-blend-mode: difference;
-}
-
-.site-brand:focus-visible {
-  outline: 2px solid var(--pbj-blue);
-  outline-offset: 4px;
-}
-
-.site-brand__logo {
-  width: 77px;
-  height: auto;
-}
-
-/* Strict 16px tracked-caps Raleway label floating directly on page */
-.site-header__role {
-  position: fixed;
-  top: 1.5rem;
-  right: 0.85rem;
-  z-index: 30;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pbj-ink);
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -440,7 +262,7 @@ img {
 .hero__cta-text {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.25rem, 9.8vw, 2.5rem);
+  font-size: clamp(1.8rem, 7.6vw, 2.15rem);
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -514,22 +336,6 @@ img {
    TABLET (768px - 1023px) — Vertical Spine Along Right Edge
    ========================================================================== */
 @media (min-width: 768px) {
-  .site-brand {
-    top: 1.15rem;
-    left: 2.25rem;
-  }
-
-  .site-brand__logo {
-    width: 96px;
-  }
-
-  .site-header__role {
-    top: 1.8rem;
-    right: 2.25rem;
-    font-size: 1rem;
-    letter-spacing: 0.14em;
-  }
-
   .hero {
     height: 840px;
   }
@@ -587,7 +393,7 @@ img {
   }
 
   .hero__cta-text {
-    font-size: clamp(2.85rem, 4.8vw, 3.35rem);
+    font-size: clamp(2rem, 3.6vw, 2.55rem);
   }
 
   .hero__cta-arrow {
@@ -612,26 +418,6 @@ img {
    DESKTOP (1024px - 1920px+) — +10% Blocks A & C, Vertical Spine Right Edge
    ========================================================================== */
 @media (min-width: 1024px) {
-  .site-brand {
-    top: 1.25rem;
-    left: 2.25rem;
-  }
-
-  .site-brand__logo {
-    width: 101px;
-  }
-
-  .site-header__role {
-    top: 1.8rem;
-    right: 4.5rem;
-    max-width: none;
-    font-size: 1rem;
-    line-height: 1.25;
-    letter-spacing: 0.14em;
-    text-align: right;
-    white-space: nowrap;
-  }
-
   .hero {
     height: 860px;
   }
@@ -689,19 +475,19 @@ img {
     aspect-ratio: 245.52 / 163;
   }
 
-  /* At 1024-1279px where Block A pulls left for header clearance, sit cleanly right beside Paul's lower sticks below BARNES & clear of JR. */
+  /* At 1024-1279px sit cleanly beside Paul's lower sticks below BARNES & clear of JR. */
   .hero__cta-setlist {
     top: 492px;
-    left: 14.5vw;
+    left: 11.5vw;
   }
 
   .hero__cta-text {
-    font-size: clamp(3rem, 3.6vw, 3.75rem);
+    font-size: clamp(2.15rem, 2.7vw, 2.9rem);
   }
 
   .hero__cta-arrow {
-    width: 34px;
-    height: 26px;
+    width: 28px;
+    height: 22px;
   }
 
   .hero__cta-underline {
@@ -723,13 +509,9 @@ img {
 }
 
 @media (min-width: 1280px) {
-  .site-brand {
-    left: 2.75rem;
-  }
-
   .hero__cta-setlist {
-    top: 215px;
-    left: 19.2vw;
+    top: 220px;
+    left: 16.5vw;
   }
 
   .hero__tagline {

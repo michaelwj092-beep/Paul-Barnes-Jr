@@ -1,0 +1,447 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Availability / Booking Page Stylesheet (booking.css)
+   Depends on shared base.css for fonts, palette tokens, fixed bg-3, header,
+   navigation overlay, handwritten CTA, .pbj-photo-grade, and footer.
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+#booking-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. PAGE HEADER
+   - Desktop: H1 "Availability" (9vw Cinzel Black) left at 8vw margin,
+     Raleway 20px intro (max 640px), right-side 32vw 4:5 B&W + grain photo
+     overlapping the bottom of H1 by ~40px.
+   ========================================================================== */
+.booking-header {
+  position: relative;
+  padding: 6.25rem 1.25rem 2.75rem;
+}
+
+.booking-header__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.booking-header__text {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-header__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.45rem, 11.2vw, 3.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+}
+
+.booking-header__intro {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--pbj-ink);
+  max-width: 640px;
+}
+
+.booking-header__photo-wrap {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #141414;
+}
+
+.booking-header__photo-wrap picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.booking-header__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% 32%;
+  transform: scale(1.24);
+  transform-origin: 24% 32%;
+}
+
+@media (min-width: 768px) {
+  .booking-header {
+    padding: 7rem 8vw 3rem;
+  }
+
+  .booking-header__intro {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  .booking-header__photo-wrap {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-header {
+    min-height: 55vh;
+    padding: 108px 8vw 2.75rem;
+  }
+
+  .booking-header__inner {
+    display: block;
+    /* Reserve exact vertical footprint so 32vw 4:5 photo clears Section 2 cleanly */
+    min-height: calc(9vw * 0.92 - 40px + 32vw * 1.25);
+  }
+
+  .booking-header__title {
+    font-size: 9vw;
+    line-height: 0.92;
+  }
+
+  .booking-header__intro {
+    margin-top: 1.75rem;
+    font-size: 20px;
+    line-height: 1.62;
+    max-width: min(640px, 47vw);
+  }
+
+  /* 32vw wide, exact 4:5 ratio, right-aligned, overlapping bottom of H1 by ~40px */
+  .booking-header__photo-wrap {
+    position: absolute;
+    top: calc(9vw * 0.92 - 40px);
+    right: 0;
+    width: 32vw;
+    max-width: none;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ==========================================================================
+   2. SERVICES + PRICING (On fixed bg-3)
+   - Two-column editorial list (no cards, no icons), 8vw side margins,
+     48px column gap, 3vw Cinzel Black left, 18px Raleway right, 1px #1A1A1A
+     rules, 20px row padding, followed by 48px Great Vibes "Contact Paul" CTA.
+   ========================================================================== */
+.booking-services {
+  position: relative;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+.booking-services__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pbj-ink);
+}
+
+.booking-services__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--pbj-ink);
+}
+
+.booking-services__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.45rem, 6.8vw, 2.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+}
+
+.booking-services__detail {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--pbj-ink);
+}
+
+.booking-services__cta-wrap {
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .booking-services {
+    padding: 3rem 8vw 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-services {
+    padding: 2.5rem 8vw 4.25rem;
+  }
+
+  .booking-services__row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: baseline;
+    padding: 20px 0;
+  }
+
+  .booking-services__name {
+    font-size: 3vw;
+    line-height: 1.05;
+  }
+
+  .booking-services__detail {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .booking-services__cta-wrap {
+    margin-top: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   3. LESSONS (Page's One Dark Section: #111111, White Text)
+   - H2 "Lessons" 6vw Cinzel Black
+   - 7 facts in Raleway 18px, two columns desktop
+   - Left: Google Calendar Appointment Schedule embed placeholder (100% width,
+     min-height 640px, 1px #3A3A3A outline)
+   - Right: Payment heading (#2A5C8A 16px caps), "Zelle and Venmo accepted.",
+     220x220px Venmo QR placeholder (1px #3A3A3A outline)
+   - Mobile: single column, embed first, then payment
+   ========================================================================== */
+.booking-lessons {
+  position: relative;
+  z-index: 2;
+  background-color: var(--pbj-dark);
+  color: #FFFFFF;
+  padding: 3.5rem 1.25rem 3.75rem;
+}
+
+.booking-lessons__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.booking-lessons__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 10.5vw, 3.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.booking-lessons__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 3rem;
+  border-top: 1px solid #2A2A2A;
+  padding-top: 1.25rem;
+}
+
+.booking-lessons__fact {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.booking-lessons__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+.booking-lessons__embed {
+  width: 100%;
+  min-height: 640px;
+  border: 1px solid #3A3A3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  color: #BFBFBF;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.booking-lessons__payment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.booking-lessons__payment-heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pbj-blue-on-dark);
+}
+
+.booking-lessons__payment-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #FFFFFF;
+}
+
+.booking-lessons__qr {
+  width: 220px;
+  height: 220px;
+  border: 1px solid #3A3A3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  color: #BFBFBF;
+  background: rgba(255, 255, 255, 0.02);
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .booking-lessons {
+    padding: 4.5rem 8vw 4.75rem;
+  }
+
+  .booking-lessons__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-lessons__fact {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-lessons {
+    padding: 4.75rem 8vw 5rem;
+  }
+
+  .booking-lessons__heading {
+    font-size: 6vw;
+    line-height: 0.95;
+  }
+
+  .booking-lessons__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+
+  .booking-lessons__grid {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   4. MENTORSHIP CALLOUT (On fixed bg-3, ~50vh desktop)
+   - Cinzel Black 4.5vw (max 80% width)
+   - Raleway 18px detail below
+   - Handwritten "Contact Paul" CTA -> /contact
+   ========================================================================== */
+.booking-mentorship {
+  position: relative;
+  padding: 3.75rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.booking-mentorship__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.booking-mentorship__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.85rem, 7.6vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+}
+
+.booking-mentorship__copy {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--pbj-ink);
+  max-width: 640px;
+}
+
+@media (min-width: 768px) {
+  .booking-mentorship {
+    padding: 4.5rem 8vw;
+  }
+
+  .booking-mentorship__copy {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .booking-mentorship {
+    min-height: 50vh;
+    padding: 4.5rem 8vw;
+  }
+
+  .booking-mentorship__inner {
+    gap: 1.5rem;
+  }
+
+  .booking-mentorship__heading {
+    font-size: 4.5vw;
+    line-height: 1.04;
+    max-width: 80%;
+  }
+
+  .booking-mentorship__copy {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+}

@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   Paul Barnes Jr. — Portfolio Page Stylesheet (portfolio.css)
+   Depends on shared base.css for fonts, palette tokens, fixed bg-3, header,
+   navigation overlay, handwritten CTA, .pbj-photo-grade, and footer.
+   Mobile-First (390px baseline) | Standards: IDC A2, B1 (Expressive), A1
+   ========================================================================== */
+
+#portfolio-main {
+  position: relative;
+  z-index: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared subtle grain overlay on B&W editorial photo frames */
+.setlist__preview-frame::after,
+.act-hard-rock__featured-frame::after,
+.editorial-frame::after,
+.video-card::after,
+.act-worship__photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/film-grain.png");
+  background-size: 64px 64px;
+  mix-blend-mode: soft-light;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.video-card.is-playing::after {
+  display: none;
+}
+
+/* ==========================================================================
+   SECTION 1: THE SETLIST (Opener, 70vh desktop)
+   ========================================================================== */
+.setlist {
+  position: relative;
+  padding: 6.25rem 1.25rem 2.75rem;
+}
+
+.setlist__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.setlist__content {
+  position: relative;
+  z-index: 3;
+}
+
+.setlist__label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pbj-blue);
+}
+
+.setlist__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.setlist__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  text-decoration: none;
+  color: var(--pbj-ink);
+  transition: color 180ms ease;
+}
+
+.setlist__link:hover,
+.setlist__link:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.setlist__link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+}
+
+.setlist__num {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--pbj-blue);
+  flex-shrink: 0;
+  transform: translateY(-0.25em);
+}
+
+.setlist__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 15vw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.setlist__note {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  color: #5A5A5A;
+}
+
+/* Desktop-only hover photo reveal */
+.setlist__preview {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .setlist {
+    padding: 7rem 8vw 3rem;
+  }
+
+  .setlist__title {
+    font-size: 10.5vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .setlist {
+    min-height: 70vh;
+    padding: 108px 4vw 3rem 8vw;
+    display: flex;
+    align-items: center;
+  }
+
+  .setlist__inner {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5vw;
+  }
+
+  .setlist__content {
+    flex: 1 1 auto;
+    max-width: 55vw;
+  }
+
+  .setlist__list {
+    gap: 1.25rem;
+  }
+
+  .setlist__link {
+    gap: 1.15rem;
+  }
+
+  .setlist__title {
+    font-size: 10vw;
+    line-height: 1;
+  }
+
+  .setlist__note {
+    margin-top: 2rem;
+  }
+
+  /* 30vw wide, 4:5 portrait photo reveal beside type on the right */
+  .setlist__preview {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 30vw;
+    aspect-ratio: 4 / 5;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  .setlist__preview-frame {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #141414;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .setlist__preview-frame.is-visible {
+    opacity: 1;
+  }
+
+  .setlist__preview-frame picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .setlist__preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+}
+
+/* ==========================================================================
+   SHARED ACT NUMERAL, CAPTIONS & BACK TO SETLIST LINK
+   ========================================================================== */
+.act__numeral {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--pbj-blue);
+  margin-bottom: 0.45rem;
+}
+
+.act__numeral--dark {
+  color: var(--pbj-blue-on-dark);
+}
+
+.act__caption {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--pbj-ink);
+}
+
+.act__back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pbj-ink);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.4);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.act__back-link:hover,
+.act__back-link:focus-visible {
+  color: var(--pbj-blue);
+  border-bottom-color: var(--pbj-blue);
+}
+
+.act__back-link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 6px;
+}
+
+.act__back-link--dark {
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.42);
+}
+
+.act__back-link--dark:hover,
+.act__back-link--dark:focus-visible {
+  color: var(--pbj-blue-on-dark);
+  border-bottom-color: var(--pbj-blue-on-dark);
+}
+
+.act__back-link--dark:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECTION 2: ACT 01, HARD ROCK / METAL
+   ========================================================================== */
+.act-hard-rock {
+  position: relative;
+  padding: 5.75rem 0 4rem;
+  scroll-margin-top: 0;
+}
+
+.act-hard-rock__header {
+  position: relative;
+  z-index: 4;
+  padding: 0 1.25rem;
+  margin-bottom: -14px;
+}
+
+.act-hard-rock__heading-stack {
+  position: relative;
+  display: block;
+}
+
+.act-hard-rock__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.65rem, 7.8vw, 2.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  /* Top portion stays crisp dark ink over bg-3 paper */
+  clip-path: inset(0 0 14px 0);
+}
+
+.act-hard-rock__title--overlap {
+  position: absolute;
+  inset: 0;
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  /* Exact lower overlap slice renders crisp white over the dark photo top edge */
+  clip-path: inset(calc(100% - 14px) 0 0 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.act-hard-rock__featured {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+
+.act-hard-rock__featured-frame {
+  position: relative;
+  width: 100%;
+  height: 54vh;
+  min-height: 360px;
+  overflow: hidden;
+  background: #111111;
+}
+
+.act-hard-rock__featured-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.act-hard-rock__featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.act-hard-rock__featured-caption {
+  padding: 0 1.25rem;
+}
+
+/* Staggered Editorial Layout (Mobile stacked cleanly; Desktop staggered 22vw–40vw) */
+.act-hard-rock__editorial {
+  padding: 2rem 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.editorial-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.editorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.editorial-item {
+  margin: 0;
+}
+
+.editorial-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #141414;
+}
+
+.editorial-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.editorial-frame--3x2 {
+  aspect-ratio: 3 / 2;
+}
+
+.editorial-frame--4x5 {
+  aspect-ratio: 4 / 5;
+}
+
+.editorial-frame--16x10 {
+  aspect-ratio: 16 / 10;
+}
+
+.editorial-frame--5x4 {
+  aspect-ratio: 5 / 4;
+}
+
+.editorial-frame--4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.editorial-img--top {
+  object-position: 50% 18%;
+}
+
+/* Click-to-Load Vertical 9:16 Video Card */
+.video-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #111111;
+}
+
+.video-card__poster-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-card__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.video-card__play {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 1rem;
+  background: rgba(17, 17, 17, 0.32);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: background-color 200ms ease;
+}
+
+.video-card__play:hover,
+.video-card__play:focus-visible {
+  background: rgba(17, 17, 17, 0.5);
+}
+
+.video-card__play:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: -6px;
+}
+
+.video-card__play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border: 2px solid #FFFFFF;
+  background: rgba(17, 17, 17, 0.68);
+  color: #FFFFFF;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.video-card__play:hover .video-card__play-icon,
+.video-card__play:focus-visible .video-card__play-icon {
+  transform: scale(1.06);
+  background: var(--pbj-blue);
+  border-color: var(--pbj-blue);
+}
+
+.video-card__play-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.video-card__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000000;
+}
+
+.video-card__mute-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(17, 17, 17, 0.84);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.video-card__mute-btn:hover,
+.video-card__mute-btn:focus-visible {
+  background: var(--pbj-blue);
+  border-color: var(--pbj-blue);
+}
+
+.video-card__mute-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.act__back-wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .act-hard-rock__header {
+    padding: 0 8vw;
+    margin-bottom: -28px;
+  }
+
+  .act-hard-rock__title {
+    font-size: 7.4vw;
+    clip-path: inset(0 0 28px 0);
+  }
+
+  .act-hard-rock__title--overlap {
+    clip-path: inset(calc(100% - 28px) 0 0 0);
+  }
+
+  .act-hard-rock__featured-caption {
+    padding: 0 8vw;
+  }
+
+  .act-hard-rock__editorial {
+    padding: 2.75rem 8vw 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .act-hard-rock {
+    padding: 6.25rem 0 4.5rem;
+  }
+
+  .act-hard-rock__header {
+    padding: 0 8vw;
+    margin-bottom: -40px;
+  }
+
+  .act-hard-rock__title {
+    font-size: 7vw;
+    line-height: 0.92;
+    clip-path: inset(0 0 40px 0);
+  }
+
+  .act-hard-rock__title--overlap {
+    clip-path: inset(calc(100% - 40px) 0 0 0);
+  }
+
+  .act-hard-rock__featured-frame {
+    width: 100vw;
+    height: 70vh;
+    min-height: 520px;
+  }
+
+  .act-hard-rock__editorial {
+    padding: 3.5rem 8vw 0;
+    gap: 3rem;
+  }
+
+  /* Spread 1: 40vw landscape left + 25vw portrait right offset +72px */
+  .editorial-spread--one {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .editorial-item--groove {
+    width: 40vw;
+    flex-shrink: 0;
+  }
+
+  .editorial-item--backlit {
+    width: 25vw;
+    margin-top: 72px;
+    margin-right: 4vw;
+    flex-shrink: 0;
+  }
+
+  /* Spread 2: Left stacked staggered pair (38vw + 26vw) + Right 26vw 9:16 vertical video */
+  .editorial-spread--two {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 44px;
+  }
+
+  .editorial-stack {
+    width: 48vw;
+    gap: 40px;
+  }
+
+  .editorial-item--crowd {
+    width: 38vw;
+    margin-top: 48px;
+  }
+
+  .editorial-item--pov {
+    width: 26vw;
+    margin-left: 12vw;
+  }
+
+  .editorial-item--video {
+    width: 26vw;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+
+  /* Spread 3: Closing 34vw spotlight photo + right-aligned Back to setlist */
+  .editorial-spread--three {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .editorial-item--arena {
+    width: 34vw;
+    margin-left: 10vw;
+    margin-top: 16px;
+  }
+
+  .act__back-wrap {
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: ACT 02, WORSHIP (Dark #111111 section, photo right 40vw portrait)
+   ========================================================================== */
+.act-worship {
+  position: relative;
+  z-index: 2;
+  background-color: var(--pbj-dark);
+  color: #FFFFFF;
+  padding: 3.5rem 1.25rem 4rem;
+  scroll-margin-top: 24px;
+}
+
+.act-worship__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.act-worship__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.act-worship__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 11.5vw, 3.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.act-worship__copy {
+  margin: 1.1rem 0 1.75rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #E2E2E2;
+}
+
+.act-worship__videos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.act-worship__slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #3A3A3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #BFBFBF;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.act-worship__photo-wrap {
+  margin: 0;
+  width: 100%;
+}
+
+.act-worship__photo-frame {
+  position: relative;
+  width: 100%;
+  /* Natural portrait aspect ratio of worship-church-stage-purple-light (854x1280 = 2:3) */
+  aspect-ratio: 854 / 1280;
+  overflow: hidden;
+  background: #1B1B1B;
+}
+
+.act-worship__photo-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.act-worship__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 768px) {
+  .act-worship {
+    padding: 4.25rem 8vw 4.75rem;
+  }
+
+  .act-worship__videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .act-worship {
+    padding: 5rem 8vw 5.25rem;
+  }
+
+  .act-worship__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4vw;
+  }
+
+  .act-worship__content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .act-worship__title {
+    font-size: 7vw;
+    line-height: 0.94;
+  }
+
+  .act-worship__copy {
+    margin: 1.25rem 0 2.25rem;
+    font-size: 18px;
+  }
+
+  .act-worship__videos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 34vw;
+    margin-bottom: 2.25rem;
+  }
+
+  .act-worship__photo-wrap {
+    width: 40vw;
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   SECTION 4: LISTEN (On bg-3, ~50vh desktop, 3 editorial rows, not cards)
+   ========================================================================== */
+.listen {
+  position: relative;
+  padding: 3.5rem 1.25rem;
+}
+
+.listen__inner {
+  width: 100%;
+}
+
+.listen__label {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pbj-blue);
+}
+
+.listen__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pbj-ink);
+}
+
+.listen__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--pbj-ink);
+}
+
+.listen__track {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+}
+
+.listen__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.45rem;
+}
+
+.listen__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pbj-ink);
+  transition: color 180ms ease;
+}
+
+.listen__link:hover,
+.listen__link:focus-visible {
+  color: var(--pbj-blue);
+}
+
+.listen__link:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.listen__sep {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: rgba(26, 26, 26, 0.45);
+}
+
+@media (min-width: 768px) {
+  .listen {
+    padding: 4rem 8vw;
+  }
+
+  .listen__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.4rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .listen {
+    min-height: 50vh;
+    padding: 4.5rem 8vw;
+    display: flex;
+    align-items: center;
+  }
+
+  .listen__track {
+    font-size: 2.5vw;
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: CONTACT PAUL (On bg-3, ~50vh desktop)
+   ========================================================================== */
+.portfolio-cta {
+  position: relative;
+  padding: 3.5rem 1.25rem 4.25rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.2);
+}
+
+.portfolio-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.portfolio-cta__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 9.5vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--pbj-ink);
+  max-width: 82%;
+}
+
+.portfolio-cta__link .pbj-cta__text {
+  font-size: 40px;
+}
+
+@media (min-width: 768px) {
+  .portfolio-cta {
+    padding: 4.5rem 8vw 5rem;
+  }
+
+  .portfolio-cta__link .pbj-cta__text {
+    font-size: 52px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-cta {
+    min-height: 50vh;
+    padding: 4.5rem 8vw;
+    display: flex;
+    align-items: center;
+  }
+
+  .portfolio-cta__heading {
+    font-size: 5vw;
+    line-height: 1.02;
+    max-width: 76%;
+  }
+
+  .portfolio-cta__link .pbj-cta__text {
+    font-size: 52px;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .setlist__preview-frame,
+  .setlist__link,
+  .act__back-link,
+  .video-card__play,
+  .video-card__play-icon,
+  .listen__link {
+    transition: none;
+  }
+}

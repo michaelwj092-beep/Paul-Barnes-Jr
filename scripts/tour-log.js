@@ -116,7 +116,7 @@
       var norm = clamp((stopCenterScreen - halfVw) / viewportWidth, -1.25, 1.25);
 
       var kind = node.getAttribute("data-tour-depth");
-      var dx = kind === "numeral" ? -norm * 64 : norm * 34;
+      var dx = kind === "numeral" ? -norm * 22 : norm * 14;
       node.style.setProperty("--depth-x", dx.toFixed(2) + "px");
     }
   }
