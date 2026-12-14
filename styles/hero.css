@@ -262,14 +262,14 @@
 .hero__cta-text {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(1.8rem, 7.6vw, 2.15rem);
+  font-size: clamp(1.98rem, 8.4vw, 2.36rem);
   line-height: 1.05;
   white-space: nowrap;
 }
 
 .hero__cta-arrow {
-  width: 28px;
-  height: 22px;
+  width: 31px;
+  height: 24px;
   flex-shrink: 0;
   margin-top: -0.15rem;
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -277,7 +277,7 @@
 
 .hero__cta-underline {
   width: 96%;
-  height: 14px;
+  height: 15px;
   margin-top: -0.35rem;
   overflow: visible;
 }
@@ -388,17 +388,18 @@
   }
 
   .hero__cta-setlist {
-    top: 465px;
-    left: 16vw;
+    top: 635px;
+    left: 23vw;
+    transform: translate3d(-50%, var(--scroll-cta-y), 0) rotate(-4deg);
   }
 
   .hero__cta-text {
-    font-size: clamp(2rem, 3.6vw, 2.55rem);
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
   }
 
   .hero__cta-arrow {
-    width: 32px;
-    height: 25px;
+    width: 35px;
+    height: 28px;
   }
 
   /* Vertical gig-poster spine along right edge (reading bottom-to-top, 16px tracked caps) */
@@ -475,23 +476,24 @@
     aspect-ratio: 245.52 / 163;
   }
 
-  /* At 1024-1279px sit cleanly beside Paul's lower sticks below BARNES & clear of JR. */
+  /* Centered cleanly in the open gap below Paul and to the left of Block C (lowest image) */
   .hero__cta-setlist {
-    top: 492px;
-    left: 11.5vw;
+    top: 670px;
+    left: 24vw;
+    transform: translate3d(-50%, var(--scroll-cta-y), 0) rotate(-4deg);
   }
 
   .hero__cta-text {
-    font-size: clamp(2.15rem, 2.7vw, 2.9rem);
+    font-size: clamp(2.36rem, 3vw, 3.2rem);
   }
 
   .hero__cta-arrow {
-    width: 28px;
-    height: 22px;
+    width: 31px;
+    height: 24px;
   }
 
   .hero__cta-underline {
-    height: 16px;
+    height: 18px;
   }
 
   /* Gig-poster spine tagline: 32px in from right edge, vertically centered, reading bottom-to-top */
@@ -510,8 +512,9 @@
 
 @media (min-width: 1280px) {
   .hero__cta-setlist {
-    top: 220px;
-    left: 16.5vw;
+    top: 702px;
+    left: 24vw;
+    transform: translate3d(-50%, var(--scroll-cta-y), 0) rotate(-4deg);
   }
 
   .hero__tagline {
@@ -544,6 +547,12 @@
   .hero__cta-setlist {
     transform: rotate(-4deg) !important;
     will-change: auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero__cta-setlist {
+      transform: translateX(-50%) rotate(-4deg) !important;
+    }
   }
 
   .hero__cta-underline-path {
