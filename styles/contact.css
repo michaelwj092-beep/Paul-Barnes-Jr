@@ -119,44 +119,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   Google Forms Embed Container (1100px mobile / 900px desktop)
+   Direct Email Action (No form; primary "Email Paul" button + selectable address)
    -------------------------------------------------------------------------- */
 .contact-form-col {
   grid-area: form;
   width: 100%;
 }
 
-.contact-form__embed {
-  width: 100%;
-  min-height: 1100px;
-  background: transparent;
-  border: 0;
-}
-
-.contact-form__embed iframe {
-  display: block;
-  width: 100%;
-  min-height: 1100px;
-  border: 0;
-  background: transparent;
-}
-
-.contact-form__embed--placeholder {
-  border: 1px solid var(--pbj-ink);
+.contact-email-box {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  text-align: center;
-}
-
-.contact-form__placeholder-text {
-  margin: 0;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  color: var(--pbj-ink);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.5rem 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -206,9 +181,10 @@
   margin: 0;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--pbj-ink);
+  user-select: text;
 }
 
 /* --------------------------------------------------------------------------
@@ -335,13 +311,7 @@
   }
 
   .contact-form-col {
-    align-self: stretch;
-  }
-
-  .contact-form__embed,
-  .contact-form__embed iframe {
-    min-height: 900px;
-    height: 100%;
+    align-self: center;
   }
 
   .contact-lesson-callout {

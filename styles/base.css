@@ -480,6 +480,58 @@ img {
   transform: translate3d(4px, -3px, 0) rotate(4deg);
 }
 
+/* Shared Primary Button (Raleway tracked caps, square/minimal radius, >= 44px tap target) */
+.pbj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0.85rem 2rem;
+  border: 1px solid var(--pbj-ink);
+  border-radius: 2px;
+  background-color: var(--pbj-ink);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.pbj-btn:hover,
+.pbj-btn:focus-visible {
+  background-color: var(--pbj-blue);
+  border-color: var(--pbj-blue);
+  color: #FFFFFF;
+}
+
+.pbj-btn:focus-visible {
+  outline: 2px solid var(--pbj-blue);
+  outline-offset: 4px;
+}
+
+.pbj-btn--on-dark {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--pbj-ink);
+}
+
+.pbj-btn--on-dark:hover,
+.pbj-btn--on-dark:focus-visible {
+  background-color: var(--pbj-blue-on-dark);
+  border-color: var(--pbj-blue-on-dark);
+  color: #111111;
+}
+
+.pbj-btn--on-dark:focus-visible {
+  outline-color: #FFFFFF;
+}
+
 /* ==========================================================================
    SHARED FOOTER (On fixed bg-3, ~30vh desktop, no 3-column link grid)
    ========================================================================== */
@@ -602,7 +654,10 @@ img {
 .site-footer__privacy {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
+  padding: 0 4px;
   color: #5A5A5A;
   text-decoration: none;
   transition: color 180ms ease;
@@ -666,6 +721,7 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .nav-overlay,
   .pbj-cta,
+  .pbj-btn,
   .site-footer__cta,
   .site-footer__social-link,
   .site-footer__privacy {

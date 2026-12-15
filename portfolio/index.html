@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio | Paul Barnes Jr. [META TITLE: pending SEO pass]</title>
-  <meta name="description" content="[META DESCRIPTION: pending SEO pass — Portfolio of touring and session drummer Paul Barnes Jr. across Hard Rock/Metal and Worship.]">
+  <title>Portfolio | Paul Barnes Jr.</title>
+  <meta name="description" content="Watch Paul Barnes Jr. live and on record: touring drummer for Liliac, Rocklahoma, Welcome to Rockville, direct support for John5.">
   <link rel="canonical" href="https://paulbarnesjr.com/portfolio/">
 
   <!-- Favicons & Web Manifest -->
@@ -16,8 +16,8 @@
 
   <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Portfolio | Paul Barnes Jr. [META TITLE: pending SEO pass]">
-  <meta property="og:description" content="[META DESCRIPTION: pending SEO pass — Portfolio of touring and session drummer Paul Barnes Jr. across Hard Rock/Metal and Worship.]">
+  <meta property="og:title" content="Portfolio | Paul Barnes Jr.">
+  <meta property="og:description" content="Watch Paul Barnes Jr. live and on record: touring drummer for Liliac, Rocklahoma, Welcome to Rockville, direct support for John5.">
   <meta property="og:image" content="https://paulbarnesjr.com/assets/og/og-default.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,13 +25,21 @@
   <meta property="og:image:alt" content="PBJ Paul Barnes Jr. logo with a live black-and-white cutout of touring drummer Paul Barnes Jr.">
   <meta property="og:url" content="https://paulbarnesjr.com/portfolio/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Portfolio | Paul Barnes Jr. [META TITLE: pending SEO pass]">
-  <meta name="twitter:description" content="[META DESCRIPTION: pending SEO pass — Portfolio of touring and session drummer Paul Barnes Jr. across Hard Rock/Metal and Worship.]">
+  <meta name="twitter:title" content="Portfolio | Paul Barnes Jr.">
+  <meta name="twitter:description" content="Watch Paul Barnes Jr. live and on record: touring drummer for Liliac, Rocklahoma, Welcome to Rockville, direct support for John5.">
   <meta name="twitter:image" content="https://paulbarnesjr.com/assets/og/og-default.jpg">
 
-  <!-- Preload critical self-hosted WOFF2 fonts & featured Act 01 photo -->
+  <!-- Preload critical self-hosted WOFF2 fonts & hero still -->
   <link rel="preload" href="../assets/fonts/cinzel-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/raleway-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset="../assets/images/hard-rock-tally-ho-stick-raise-m.webp 768w, ../assets/images/hard-rock-tally-ho-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.webp 2560w"
+    imagesizes="(max-width: 1023px) calc(100vw - 40px), 51vw"
+    fetchpriority="high"
+  >
 
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../styles/portfolio.css">
@@ -77,402 +85,608 @@
   </div>
 
   <main id="portfolio-main">
-    <!-- 1. THE SETLIST (Opener, 70vh desktop) -->
-    <section class="setlist" id="setlist" aria-labelledby="portfolio-heading">
-      <h1 id="portfolio-heading" class="sr-only">Portfolio</h1>
-
-      <div class="setlist__inner">
-        <div class="setlist__content">
-          <p class="setlist__label">The Setlist</p>
-
-          <nav aria-label="Portfolio genres">
-            <ol class="setlist__list">
-              <li class="setlist__item">
-                <a class="setlist__link" href="#act-hard-rock" data-setlist-genre="hard-rock">
-                  <span class="setlist__num" aria-hidden="true">01</span>
-                  <span class="setlist__title">Hard Rock / Metal</span>
-                </a>
-              </li>
-              <li class="setlist__item">
-                <a class="setlist__link" href="#act-worship" data-setlist-genre="worship">
-                  <span class="setlist__num" aria-hidden="true">02</span>
-                  <span class="setlist__title">Worship</span>
-                </a>
-              </li>
-            </ol>
-          </nav>
-
-          <p class="setlist__note">More genres coming soon.</p>
-        </div>
-
-        <!-- Desktop-only hover photo reveal (30vw, 4:5, 250ms fade, B&W + grain grade) -->
-        <div class="setlist__preview" aria-hidden="true">
-          <figure class="setlist__preview-frame" data-preview-genre="hard-rock">
-            <picture>
+    <!-- 1. HERO (Video Placeholder + Bio + Jump Links) -->
+    <section class="pf-section pf-hero" id="top" aria-labelledby="portfolio-heading">
+      <div class="pf-container">
+        <div class="pf-hero__grid">
+          <div class="pf-hero__media">
+            <!-- TODO: replace with custom 30-40s reel (muted autoplay loop + SOUND ON toggle) -->
+            <picture class="pf-hero__picture">
               <source
                 type="image/webp"
-                sizes="30vw"
-                srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.webp 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.webp 1206w"
+                sizes="(max-width: 1023px) calc(100vw - 40px), 51vw"
+                srcset="../assets/images/hard-rock-tally-ho-stick-raise-m.webp 768w, ../assets/images/hard-rock-tally-ho-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.webp 2560w"
               >
               <img
-                class="setlist__preview-img pbj-photo-grade"
-                src="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg"
-                sizes="30vw"
-                srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.jpg 1206w"
-                width="603"
-                height="776"
-                alt=""
+                class="pf-hero__still"
+                src="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg"
+                sizes="(max-width: 1023px) calc(100vw - 40px), 51vw"
+                srcset="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.jpg 2560w"
+                width="1280"
+                height="854"
+                alt="Paul Barnes Jr. raising a drumstick live on stage"
+                fetchpriority="high"
                 decoding="async"
               >
             </picture>
-          </figure>
+          </div>
 
-          <figure class="setlist__preview-frame" data-preview-genre="worship">
-            <picture>
-              <source
-                type="image/webp"
-                sizes="30vw"
-                srcset="../assets/images/worship-church-stage-purple-light-1x.webp 854w, ../assets/images/worship-church-stage-purple-light-2x.webp 1707w"
-              >
-              <img
-                class="setlist__preview-img pbj-photo-grade"
-                src="../assets/images/worship-church-stage-purple-light-1x.jpg"
-                sizes="30vw"
-                srcset="../assets/images/worship-church-stage-purple-light-1x.jpg 854w, ../assets/images/worship-church-stage-purple-light-2x.jpg 1707w"
-                width="854"
-                height="1280"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              >
-            </picture>
-          </figure>
+          <div class="pf-hero__bio-col">
+            <h1 id="portfolio-heading" class="pf-hero__name">Paul Barnes Jr.</h1>
+            <p class="pf-hero__role">Touring &amp; Session Drummer</p>
+            <p class="pf-body pf-hero__bio">Paul Barnes Jr. is a touring and session drummer with a sound that is raw, passionate and driven. He has toured nationally with Liliac, played Rocklahoma and Welcome to Rockville, and taken the stage across Canada and Europe with guitarist Taj Farrant. He has shared bills with John5, Quiet Riot, Slaughter and Great White. Off the road, Paul has led worship for over five years and teaches drummers from beginner to experienced.</p>
+          </div>
         </div>
+
+        <nav class="pf-jumps" aria-label="Jump to portfolio section">
+          <a class="pf-jumps__link" href="#watch" data-jump-link>Watch</a>
+          <a class="pf-jumps__link" href="#listen" data-jump-link>Listen</a>
+          <a class="pf-jumps__link" href="#photos" data-jump-link>Photos</a>
+          <a class="pf-jumps__link" href="#credits" data-jump-link>Credits</a>
+        </nav>
       </div>
     </section>
 
-    <!-- 2. ACT 01: HARD ROCK / METAL -->
-    <section class="act-hard-rock" id="act-hard-rock" aria-labelledby="act-hard-rock-heading">
-      <!-- Act Header overlapping top edge of full-bleed featured photo by ~40px -->
-      <header class="act-hard-rock__header">
-        <span class="act__numeral" aria-hidden="true">01</span>
-        <div class="act-hard-rock__heading-stack">
-          <h2 id="act-hard-rock-heading" class="act-hard-rock__title">Hard Rock / Metal</h2>
-          <span class="act-hard-rock__title act-hard-rock__title--overlap" aria-hidden="true">Hard Rock / Metal</span>
-        </div>
-      </header>
-
-      <!-- Full-bleed featured photo (100vw, 70vh desktop) -->
-      <figure class="act-hard-rock__featured">
-        <div class="act-hard-rock__featured-frame">
-          <picture>
-            <source
-              type="image/webp"
-              sizes="100vw"
-              srcset="../assets/images/hard-rock-tally-ho-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.webp 2560w"
-            >
-            <img
-              class="act-hard-rock__featured-img pbj-photo-grade"
-              src="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg"
-              sizes="100vw"
-              srcset="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.jpg 2560w"
-              width="1280"
-              height="854"
-              alt="Paul Barnes Jr. raising a drumstick mid-set at Tally Ho Theater"
-              fetchpriority="high"
-              decoding="async"
-            >
-          </picture>
-        </div>
-        <figcaption class="act__caption act-hard-rock__featured-caption">Tally Ho Theater</figcaption>
-      </figure>
-
-      <!-- Staggered Editorial Gallery (other 5 Hard Rock photos + vertical Louder Than Life video; never a uniform grid) -->
-      <div class="act-hard-rock__editorial">
-        <!-- Spread 1: 40vw landscape + 25vw portrait offset 72px -->
-        <div class="editorial-spread editorial-spread--one">
-          <figure class="editorial-item editorial-item--groove">
-            <div class="editorial-frame editorial-frame--3x2">
-              <picture>
-                <source
-                  type="image/webp"
-                  sizes="(max-width: 767px) 92vw, 40vw"
-                  srcset="../assets/images/hard-rock-electric-blue-groove-1x.webp 960w, ../assets/images/hard-rock-electric-blue-groove-2x.webp 1920w"
-                >
-                <img
-                  class="editorial-img pbj-photo-grade"
-                  src="../assets/images/hard-rock-electric-blue-groove-1x.jpg"
-                  sizes="(max-width: 767px) 92vw, 40vw"
-                  srcset="../assets/images/hard-rock-electric-blue-groove-1x.jpg 960w, ../assets/images/hard-rock-electric-blue-groove-2x.jpg 1680w"
-                  width="960"
-                  height="640"
-                  alt="Paul Barnes Jr. locked into a high-energy live drum fill under stage lights"
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                >
-              </picture>
-            </div>
-          </figure>
-
-          <figure class="editorial-item editorial-item--backlit">
-            <div class="editorial-frame editorial-frame--4x5">
-              <picture>
-                <source
-                  type="image/webp"
-                  sizes="(max-width: 767px) 92vw, 25vw"
-                  srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.webp 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.webp 1206w"
-                >
-                <img
-                  class="editorial-img editorial-img--top pbj-photo-grade"
-                  src="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg"
-                  sizes="(max-width: 767px) 92vw, 25vw"
-                  srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.jpg 1206w"
-                  width="603"
-                  height="776"
-                  alt="Backlit side profile of Paul Barnes Jr. gripping both drumsticks upright"
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                >
-              </picture>
-            </div>
-          </figure>
-        </div>
-
-        <!-- Spread 2: Left stacked staggered pair (38vw 16:10 + 26vw 5:4) paired with 26vw 9:16 click-to-load video -->
-        <div class="editorial-spread editorial-spread--two">
-          <div class="editorial-stack">
-            <figure class="editorial-item editorial-item--crowd">
-              <div class="editorial-frame editorial-frame--16x10">
-                <picture>
-                  <source
-                    type="image/webp"
-                    sizes="(max-width: 767px) 92vw, 38vw"
-                    srcset="../assets/images/hard-rock-louder-than-life-crowd-m.webp 640w, ../assets/images/hard-rock-louder-than-life-crowd-1x.webp 1024w, ../assets/images/hard-rock-louder-than-life-crowd-2x.webp 2048w"
-                  >
-                  <img
-                    class="editorial-img pbj-photo-grade"
-                    src="../assets/images/hard-rock-louder-than-life-crowd-1x.jpg"
-                    sizes="(max-width: 767px) 92vw, 38vw"
-                    srcset="../assets/images/hard-rock-louder-than-life-crowd-1x.jpg 1024w, ../assets/images/hard-rock-louder-than-life-crowd-2x.jpg 1680w"
-                    width="1024"
-                    height="768"
-                    alt="Festival crowd view from behind Paul Barnes Jr.'s drum kit at Louder Than Life"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                  >
-                </picture>
-              </div>
-              <figcaption class="act__caption">Louder Than Life</figcaption>
-            </figure>
-
-            <figure class="editorial-item editorial-item--pov">
-              <div class="editorial-frame editorial-frame--5x4">
-                <picture>
-                  <source
-                    type="image/webp"
-                    sizes="(max-width: 767px) 92vw, 26vw"
-                    srcset="../assets/images/hard-rock-club-drummer-pov-1x.webp 786w, ../assets/images/hard-rock-club-drummer-pov-2x.webp 1573w"
-                  >
-                  <img
-                    class="editorial-img pbj-photo-grade"
-                    src="../assets/images/hard-rock-club-drummer-pov-1x.jpg"
-                    sizes="(max-width: 767px) 92vw, 26vw"
-                    srcset="../assets/images/hard-rock-club-drummer-pov-1x.jpg 786w, ../assets/images/hard-rock-club-drummer-pov-2x.jpg 1573w"
-                    width="786"
-                    height="638"
-                    alt="Side-stage drummer view of Paul Barnes Jr. mid-stroke behind his kit in a live club"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                  >
-                </picture>
-              </div>
-            </figure>
+    <!-- 2. WATCH (Horizontal swipe row, click-to-load inline video, one active at a time) -->
+    <section class="pf-section pf-watch" id="watch" aria-labelledby="watch-heading">
+      <div class="pf-container">
+        <div class="pf-section-head">
+          <h2 id="watch-heading" class="pf-heading">Watch</h2>
+          <div class="pf-arrows" aria-label="Scroll watch videos">
+            <button type="button" class="pf-arrow-btn" data-carousel-prev="watch-track" aria-label="Previous video">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button type="button" class="pf-arrow-btn" data-carousel-next="watch-track" aria-label="Next video">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
           </div>
+        </div>
 
-          <!-- Click-to-load 9:16 Vertical Video (no MP4 loads before user clicks play) -->
-          <figure class="editorial-item editorial-item--video">
+        <div class="pf-watch__track" id="watch-track" data-carousel-track>
+          <!-- Card A: Rig Rundown (16:9 YouTube) -->
+          <article class="watch-card watch-card--wide">
             <div
-              class="video-card"
-              data-video-player
+              class="watch-card__media watch-card__media--16x9"
+              data-watch-player="youtube"
+              data-youtube-id="7YXUnqX58fE"
+              data-video-title="Rig Rundown"
+            >
+              <picture class="watch-card__poster-pic">
+                <source
+                  type="image/webp"
+                  sizes="(max-width: 1023px) 80vw, 480px"
+                  srcset="../assets/images/bio-porter-davies-throne-1x.webp 1024w, ../assets/images/bio-porter-davies-throne-2x.webp 2048w"
+                >
+                <img
+                  class="watch-card__poster"
+                  src="../assets/images/bio-porter-davies-throne-1x.jpg"
+                  sizes="(max-width: 1023px) 80vw, 480px"
+                  srcset="../assets/images/bio-porter-davies-throne-1x.jpg 1024w, ../assets/images/bio-porter-davies-throne-2x.jpg 2048w"
+                  width="1024"
+                  height="683"
+                  alt="Paul Barnes Jr. beside his drum kit and throne for Rig Rundown"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <button type="button" class="watch-card__play" data-watch-play aria-label="Play Rig Rundown video">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
+              </button>
+            </div>
+            <p class="watch-card__label">Gear</p>
+            <h3 class="watch-card__title">Rig Rundown</h3>
+          </article>
+
+          <!-- Card B: In the Booth (9:16 self-hosted worship clip, position 2) -->
+          <article class="watch-card watch-card--vertical">
+            <div
+              class="watch-card__media watch-card__media--9x16"
+              data-watch-player="local"
+              data-video-src="../assets/video/worship-booth-1.mp4"
+              data-video-poster="../assets/images/worship-booth-1-poster-1x.jpg"
+              data-video-title="In the Booth"
+            >
+              <picture class="watch-card__poster-pic">
+                <source
+                  type="image/webp"
+                  sizes="(max-width: 1023px) 26vw, 152px"
+                  srcset="../assets/images/worship-booth-1-poster-1x.webp 450w, ../assets/images/worship-booth-1-poster-2x.webp 720w"
+                >
+                <img
+                  class="watch-card__poster"
+                  src="../assets/images/worship-booth-1-poster-1x.jpg"
+                  sizes="(max-width: 1023px) 26vw, 152px"
+                  srcset="../assets/images/worship-booth-1-poster-1x.jpg 450w, ../assets/images/worship-booth-1-poster-2x.jpg 720w"
+                  width="450"
+                  height="800"
+                  alt="Paul Barnes Jr. playing drums live in the worship drum booth"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <button type="button" class="watch-card__play" data-watch-play aria-label="Play In the Booth worship drum video">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
+              </button>
+            </div>
+            <p class="watch-card__label">Worship</p>
+            <h3 class="watch-card__title">In the Booth</h3>
+          </article>
+
+          <!-- Card C: Louder Than Life (9:16 self-hosted vertical clip, same media height as 16:9 cards) -->
+          <article class="watch-card watch-card--vertical">
+            <div
+              class="watch-card__media watch-card__media--9x16"
+              data-watch-player="local"
               data-video-src="../assets/video/hard-rock-louder-than-life-vertical.mp4"
               data-video-poster="../assets/images/hard-rock-louder-than-life-poster-1x.jpg"
-              data-video-title="Paul Barnes Jr. live at Louder Than Life"
+              data-video-title="Louder Than Life"
             >
-              <picture class="video-card__poster-picture">
+              <picture class="watch-card__poster-pic">
                 <source
                   type="image/webp"
-                  sizes="(max-width: 767px) 92vw, 26vw"
+                  sizes="(max-width: 1023px) 26vw, 152px"
                   srcset="../assets/images/hard-rock-louder-than-life-poster-1x.webp 540w, ../assets/images/hard-rock-louder-than-life-poster-m.webp 720w, ../assets/images/hard-rock-louder-than-life-poster-2x.webp 1080w"
                 >
                 <img
-                  class="video-card__poster pbj-photo-grade"
+                  class="watch-card__poster"
                   src="../assets/images/hard-rock-louder-than-life-poster-1x.jpg"
-                  sizes="(max-width: 767px) 92vw, 26vw"
+                  sizes="(max-width: 1023px) 26vw, 152px"
                   srcset="../assets/images/hard-rock-louder-than-life-poster-1x.jpg 540w, ../assets/images/hard-rock-louder-than-life-poster-2x.jpg 1080w"
                   width="540"
                   height="960"
-                  alt="Video preview of Paul Barnes Jr. performing live on stage at Louder Than Life"
+                  alt="Paul Barnes Jr. playing drums live at Louder Than Life"
                   loading="lazy"
                   decoding="async"
-                  fetchpriority="low"
                 >
               </picture>
-
-              <button
-                type="button"
-                class="video-card__play"
-                data-video-play
-                aria-label="Play Louder Than Life live drum video (starts muted)"
-              >
-                <span class="video-card__play-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                    <polygon points="7,4 20,12 7,20" />
-                  </svg>
-                </span>
-                <span class="video-card__play-label">Play Clip</span>
+              <button type="button" class="watch-card__play" data-watch-play aria-label="Play Louder Than Life live drum clip">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
               </button>
             </div>
-            <figcaption class="act__caption">Louder Than Life</figcaption>
-          </figure>
-        </div>
+            <p class="watch-card__label">Live</p>
+            <h3 class="watch-card__title">Louder Than Life</h3>
+          </article>
 
-        <!-- Spread 3: Closing staggered 34vw spotlight photo + Back to setlist link -->
-        <div class="editorial-spread editorial-spread--three">
-          <figure class="editorial-item editorial-item--arena">
-            <div class="editorial-frame editorial-frame--4x3">
-              <picture>
+          <!-- Card C: Human (16:9 YouTube) -->
+          <article class="watch-card watch-card--wide">
+            <div
+              class="watch-card__media watch-card__media--16x9"
+              data-watch-player="youtube"
+              data-youtube-id="lXKGKq7XNrA"
+              data-video-title="Human by Liliac (2025)"
+            >
+              <picture class="watch-card__poster-pic">
                 <source
                   type="image/webp"
-                  sizes="(max-width: 767px) 92vw, 34vw"
+                  sizes="(max-width: 1023px) 80vw, 480px"
+                  srcset="../assets/images/hard-rock-electric-blue-groove-1x.webp 960w, ../assets/images/hard-rock-electric-blue-groove-2x.webp 1920w"
+                >
+                <img
+                  class="watch-card__poster"
+                  src="../assets/images/hard-rock-electric-blue-groove-1x.jpg"
+                  sizes="(max-width: 1023px) 80vw, 480px"
+                  srcset="../assets/images/hard-rock-electric-blue-groove-1x.jpg 960w, ../assets/images/hard-rock-electric-blue-groove-2x.jpg 1680w"
+                  width="960"
+                  height="640"
+                  alt="Paul Barnes Jr. playing live drums for Human by Liliac"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <button type="button" class="watch-card__play" data-watch-play aria-label="Play Human by Liliac music video">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
+              </button>
+            </div>
+            <p class="watch-card__label">Music Video, Liliac 2025</p>
+            <h3 class="watch-card__title">Human</h3>
+          </article>
+
+          <!-- Card D: Breathe (16:9 YouTube) -->
+          <article class="watch-card watch-card--wide">
+            <div
+              class="watch-card__media watch-card__media--16x9"
+              data-watch-player="youtube"
+              data-youtube-id="xrtMmOYoUCI"
+              data-video-title="Breathe by Liliac (2024)"
+            >
+              <picture class="watch-card__poster-pic">
+                <source
+                  type="image/webp"
+                  sizes="(max-width: 1023px) 80vw, 480px"
                   srcset="../assets/images/hard-rock-arena-spotlight-stick-raise-m.webp 640w, ../assets/images/hard-rock-arena-spotlight-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-arena-spotlight-stick-raise-2x.webp 2560w"
                 >
                 <img
-                  class="editorial-img pbj-photo-grade"
+                  class="watch-card__poster"
                   src="../assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg"
-                  sizes="(max-width: 767px) 92vw, 34vw"
+                  sizes="(max-width: 1023px) 80vw, 480px"
                   srcset="../assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg 1280w, ../assets/images/hard-rock-arena-spotlight-stick-raise-2x.jpg 2560w"
                   width="1280"
                   height="960"
-                  alt="Paul Barnes Jr. raising a drumstick through arena stage spotlights"
+                  alt="Paul Barnes Jr. raising a drumstick under spotlights for Breathe by Liliac"
                   loading="lazy"
                   decoding="async"
-                  fetchpriority="low"
                 >
               </picture>
+              <button type="button" class="watch-card__play" data-watch-play aria-label="Play Breathe by Liliac music video">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
+              </button>
             </div>
-          </figure>
-
-          <div class="act__back-wrap">
-            <a class="act__back-link" href="#setlist">Back to setlist &uarr;</a>
-          </div>
+            <p class="watch-card__label">Music Video, Liliac 2024</p>
+            <h3 class="watch-card__title">Breathe</h3>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. ACT 02: WORSHIP (Dark #111111 section, photo on right 40vw natural portrait ratio) -->
-    <section class="act-worship" id="act-worship" aria-labelledby="act-worship-heading">
-      <div class="act-worship__inner">
-        <div class="act-worship__content">
-          <span class="act__numeral act__numeral--dark" aria-hidden="true">02</span>
-          <h2 id="act-worship-heading" class="act-worship__title">Worship</h2>
-          <p class="act-worship__copy">Worship drummer and Music Director.</p>
+    <!-- 3. LISTEN (Expandable list of songs Paul has played on) -->
+    <section class="pf-section pf-listen" id="listen" aria-labelledby="listen-heading">
+      <div class="pf-container">
+        <h2 id="listen-heading" class="pf-heading pf-listen__heading">Listen</h2>
+        <p class="pf-body pf-listen__sub">Songs Paul has played on.</p>
 
-          <div class="act-worship__videos" aria-label="Worship videos">
-            <div class="act-worship__slot">Worship video coming soon</div>
-            <div class="act-worship__slot">Worship video coming soon</div>
-          </div>
-
-          <a class="act__back-link act__back-link--dark" href="#setlist">Back to setlist &uarr;</a>
-        </div>
-
-        <figure class="act-worship__photo-wrap">
-          <div class="act-worship__photo-frame">
-            <picture>
-              <source
-                type="image/webp"
-                sizes="(max-width: 1023px) 92vw, 40vw"
-                srcset="../assets/images/worship-church-stage-purple-light-1x.webp 854w, ../assets/images/worship-church-stage-purple-light-2x.webp 1707w"
-              >
-              <img
-                class="act-worship__photo pbj-photo-grade"
-                src="../assets/images/worship-church-stage-purple-light-1x.jpg"
-                sizes="(max-width: 1023px) 92vw, 40vw"
-                srcset="../assets/images/worship-church-stage-purple-light-1x.jpg 854w, ../assets/images/worship-church-stage-purple-light-2x.jpg 1707w"
-                width="854"
-                height="1280"
-                alt="Paul Barnes Jr. playing drums live during a church worship service"
-                loading="lazy"
-                decoding="async"
-                fetchpriority="low"
-              >
-            </picture>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. LISTEN (On bg-3, ~50vh desktop, 3 placeholder rows, not cards) -->
-    <section class="listen" id="listen" aria-labelledby="listen-heading">
-      <div class="listen__inner">
-        <h2 id="listen-heading" class="listen__label">Listen</h2>
-
-        <ol class="listen__list">
-          <li class="listen__row">
-            <span class="listen__track">[TRACK TITLE]</span>
-            <nav class="listen__links" aria-label="Streaming links for track 1">
-              <a class="listen__link" href="#">Spotify</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">Apple Music</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">YouTube</a>
-            </nav>
+        <!-- TODO: add Spotify URLs + more songs from Paul -->
+        <ol class="pf-list">
+          <li class="pf-list__row">
+            <div class="pf-list__main">
+              <span class="pf-list__title">Human</span>
+              <span class="pf-list__meta">Liliac, 2025</span>
+            </div>
           </li>
-
-          <li class="listen__row">
-            <span class="listen__track">[TRACK TITLE]</span>
-            <nav class="listen__links" aria-label="Streaming links for track 2">
-              <a class="listen__link" href="#">Spotify</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">Apple Music</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">YouTube</a>
-            </nav>
-          </li>
-
-          <li class="listen__row">
-            <span class="listen__track">[TRACK TITLE]</span>
-            <nav class="listen__links" aria-label="Streaming links for track 3">
-              <a class="listen__link" href="#">Spotify</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">Apple Music</a>
-              <span class="listen__sep" aria-hidden="true">/</span>
-              <a class="listen__link" href="#">YouTube</a>
-            </nav>
+          <li class="pf-list__row">
+            <div class="pf-list__main">
+              <span class="pf-list__title">Breathe</span>
+              <span class="pf-list__meta">Liliac, 2024</span>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. CONTACT PAUL (On bg-3, ~50vh desktop) -->
-    <section class="portfolio-cta" id="portfolio-cta" aria-labelledby="portfolio-cta-heading">
-      <div class="portfolio-cta__inner">
-        <h2 id="portfolio-cta-heading" class="portfolio-cta__heading">Want Paul on your next stage?</h2>
-        <a class="pbj-cta portfolio-cta__link" href="/contact" aria-label="Contact Paul">
-          <span class="hero__cta-row">
-            <span class="pbj-cta__text">Contact Paul</span>
-            <svg class="hero__cta-arrow" viewBox="0 0 38 30" fill="none" aria-hidden="true">
-              <path d="M4 24 C12 20, 21 14, 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-              <path d="M21 6 C25 6.5, 29 6, 33 5.5 C31 9.5, 30 13.5, 29.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- 4. PHOTOS (Horizontal scroll-snap gallery of 12 approved photos, logo-free first) -->
+    <section class="pf-section pf-photos" id="photos" aria-labelledby="photos-heading">
+      <div class="pf-container">
+        <div class="pf-section-head">
+          <h2 id="photos-heading" class="pf-heading">Photos</h2>
+          <div class="pf-arrows" aria-label="Scroll gallery photos">
+            <button type="button" class="pf-arrow-btn" data-carousel-prev="photos-track" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button type="button" class="pf-arrow-btn" data-carousel-next="photos-track" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pf-photos__track" id="photos-track" data-carousel-track>
+          <!-- 1 (Eager) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 80vw, 60vw" srcset="../assets/images/hard-rock-tally-ho-stick-raise-m.webp 768w, ../assets/images/hard-rock-tally-ho-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.webp 2560w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg" srcset="../assets/images/hard-rock-tally-ho-stick-raise-1x.jpg 1280w, ../assets/images/hard-rock-tally-ho-stick-raise-2x.jpg 2560w" sizes="(max-width: 767px) 80vw, 60vw" width="1280" height="854" alt="Paul Barnes Jr. raising a drumstick live at Tally Ho Theater" decoding="async">
+            </picture>
+            <figcaption class="pf-photos__caption">Tally Ho Theater</figcaption>
+          </figure>
+
+          <!-- 2 (Eager) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 55vw, 40vw" srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.webp 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.webp 1206w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg" srcset="../assets/images/hard-rock-backlit-profile-sticks-1x.jpg 603w, ../assets/images/hard-rock-backlit-profile-sticks-2x.jpg 1206w" sizes="(max-width: 767px) 55vw, 40vw" width="603" height="776" alt="Backlit side profile of Paul Barnes Jr. gripping both drumsticks upright" decoding="async">
+            </picture>
+          </figure>
+
+          <!-- 3 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 75vw, 55vw" srcset="../assets/images/hard-rock-arena-spotlight-stick-raise-m.webp 640w, ../assets/images/hard-rock-arena-spotlight-stick-raise-1x.webp 1280w, ../assets/images/hard-rock-arena-spotlight-stick-raise-2x.webp 2560w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg" srcset="../assets/images/hard-rock-arena-spotlight-stick-raise-1x.jpg 1280w, ../assets/images/hard-rock-arena-spotlight-stick-raise-2x.jpg 2560w" sizes="(max-width: 767px) 75vw, 55vw" width="1280" height="960" alt="Paul Barnes Jr. raising a drumstick through arena stage spotlights" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 4 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 50vw, 35vw" srcset="../assets/images/bio-curtain-portrait-standing-1x.webp 682w, ../assets/images/bio-curtain-portrait-standing-2x.webp 1365w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/bio-curtain-portrait-standing-1x.jpg" srcset="../assets/images/bio-curtain-portrait-standing-1x.jpg 682w, ../assets/images/bio-curtain-portrait-standing-2x.jpg 1365w" sizes="(max-width: 767px) 50vw, 35vw" width="682" height="1024" alt="Standing backstage portrait of touring drummer Paul Barnes Jr." loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 5 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 80vw, 60vw" srcset="../assets/images/bio-porter-davies-throne-1x.webp 1024w, ../assets/images/bio-porter-davies-throne-2x.webp 2048w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/bio-porter-davies-throne-1x.jpg" srcset="../assets/images/bio-porter-davies-throne-1x.jpg 1024w, ../assets/images/bio-porter-davies-throne-2x.jpg 2048w" sizes="(max-width: 767px) 80vw, 60vw" width="1024" height="683" alt="Paul Barnes Jr. beside his drum throne and stage kit" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 6 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 70vw, 50vw" srcset="../assets/images/hard-rock-club-drummer-pov-1x.webp 786w, ../assets/images/hard-rock-club-drummer-pov-2x.webp 1573w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-club-drummer-pov-1x.jpg" srcset="../assets/images/hard-rock-club-drummer-pov-1x.jpg 786w, ../assets/images/hard-rock-club-drummer-pov-2x.jpg 1573w" sizes="(max-width: 767px) 70vw, 50vw" width="786" height="638" alt="Side-stage drummer view of Paul Barnes Jr. mid-stroke in a live club" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 7 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 50vw, 35vw" srcset="../assets/images/worship-church-stage-purple-light-1x.webp 854w, ../assets/images/worship-church-stage-purple-light-2x.webp 1707w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/worship-church-stage-purple-light-1x.jpg" srcset="../assets/images/worship-church-stage-purple-light-1x.jpg 854w, ../assets/images/worship-church-stage-purple-light-2x.jpg 1707w" sizes="(max-width: 767px) 50vw, 35vw" width="854" height="1280" alt="Paul Barnes Jr. playing drums live during a church worship service" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 8 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 90vw, 75vw" srcset="../assets/images/bio-curtain-portrait-wide-1x.webp 1280w, ../assets/images/bio-curtain-portrait-wide-2x.webp 2560w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/bio-curtain-portrait-wide-1x.jpg" srcset="../assets/images/bio-curtain-portrait-wide-1x.jpg 1280w, ../assets/images/bio-curtain-portrait-wide-2x.jpg 2560w" sizes="(max-width: 767px) 90vw, 75vw" width="1280" height="523" alt="Wide backstage portrait of Paul Barnes Jr. pointing toward the camera" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 9 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 75vw, 55vw" srcset="../assets/images/hard-rock-louder-than-life-crowd-m.webp 640w, ../assets/images/hard-rock-louder-than-life-crowd-1x.webp 1024w, ../assets/images/hard-rock-louder-than-life-crowd-2x.webp 2048w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-louder-than-life-crowd-1x.jpg" srcset="../assets/images/hard-rock-louder-than-life-crowd-1x.jpg 1024w, ../assets/images/hard-rock-louder-than-life-crowd-2x.jpg 1680w" sizes="(max-width: 767px) 75vw, 55vw" width="1024" height="768" alt="Festival crowd view from behind Paul Barnes Jr.'s drum kit at Louder Than Life" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <figcaption class="pf-photos__caption">Louder Than Life</figcaption>
+          </figure>
+
+          <!-- 10 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 80vw, 60vw" srcset="../assets/images/hard-rock-electric-blue-groove-1x.webp 960w, ../assets/images/hard-rock-electric-blue-groove-2x.webp 1920w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-electric-blue-groove-1x.jpg" srcset="../assets/images/hard-rock-electric-blue-groove-1x.jpg 960w, ../assets/images/hard-rock-electric-blue-groove-2x.jpg 1680w" sizes="(max-width: 767px) 80vw, 60vw" width="960" height="640" alt="Paul Barnes Jr. locked into a live drum fill under blue stage lighting" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 11 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 80vw, 60vw" srcset="../assets/images/hard-rock-crimson-cymbal-strike-1x.webp 1280w, ../assets/images/hard-rock-crimson-cymbal-strike-2x.webp 2560w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-crimson-cymbal-strike-1x.jpg" srcset="../assets/images/hard-rock-crimson-cymbal-strike-1x.jpg 1280w, ../assets/images/hard-rock-crimson-cymbal-strike-2x.jpg 2560w" sizes="(max-width: 767px) 80vw, 60vw" width="1280" height="854" alt="Paul Barnes Jr. mid-strike with a raised drumstick during a live set" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+
+          <!-- 12 (Lazy) -->
+          <figure class="pf-photos__item">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 767px) 80vw, 60vw" srcset="../assets/images/hard-rock-amber-spotlight-kit-1x.webp 1280w, ../assets/images/hard-rock-amber-spotlight-kit-2x.webp 2560w">
+              <img class="pf-photos__img pbj-photo-grade" src="../assets/images/hard-rock-amber-spotlight-kit-1x.jpg" srcset="../assets/images/hard-rock-amber-spotlight-kit-1x.jpg 1280w, ../assets/images/hard-rock-amber-spotlight-kit-2x.jpg 1920w" sizes="(max-width: 767px) 80vw, 60vw" width="1280" height="854" alt="Paul Barnes Jr. locked in over his drum kit under amber spotlights" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+          </figure>
+        </div>
+
+        <p class="pf-photos__credit">Photos: James B. Campos and others.</p>
+      </div>
+    </section>
+
+    <!-- 5. CREDITS (The page's ONE dark #111111 section, #EFE0C0 cream text) -->
+    <section class="pf-section pf-credits" id="credits" aria-labelledby="credits-heading">
+      <div class="pf-container">
+        <h2 id="credits-heading" class="pf-heading pf-credits__heading">Credits</h2>
+
+        <ul class="pf-credits__grid">
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Liliac</h3>
+            <p class="pf-credits__detail">Touring drummer, national tour 2024 to 2025</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Taj Farrant</h3>
+            <p class="pf-credits__detail">International tour: Canada, France, Spain, Romania, Italy</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">John5</h3>
+            <p class="pf-credits__detail">Direct support, 2024</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Rocklahoma</h3>
+            <p class="pf-credits__detail">Festival performance with Liliac</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Welcome to Rockville</h3>
+            <p class="pf-credits__detail">Festival performance with Liliac</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Quiet Riot</h3>
+            <p class="pf-credits__detail">Opening act</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Slaughter</h3>
+            <p class="pf-credits__detail">Opening act</p>
+          </li>
+          <li class="pf-credits__item">
+            <h3 class="pf-credits__name">Great White</h3>
+            <p class="pf-credits__detail">Opening act</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. WORSHIP (Also on Sunday mornings — 3 self-hosted booth videos on left, text on right) -->
+    <section class="pf-section pf-worship" id="worship" aria-labelledby="worship-heading">
+      <div class="pf-container">
+        <h2 id="worship-heading" class="pf-heading">Also on Sunday mornings</h2>
+
+        <div class="pf-worship__grid">
+          <div class="pf-worship__track" id="worship-track" aria-label="Worship drumming videos">
+            <!-- Worship Video 1 -->
+            <article class="worship-card">
+              <div
+                class="worship-card__media"
+                data-watch-player="local"
+                data-video-src="../assets/video/worship-booth-1.mp4"
+                data-video-poster="../assets/images/worship-booth-1-poster-1x.jpg"
+                data-video-title="Worship drum booth video 1"
+              >
+                <picture class="watch-card__poster-pic">
+                  <source
+                    type="image/webp"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-1-poster-1x.webp 450w, ../assets/images/worship-booth-1-poster-2x.webp 720w"
+                  >
+                  <img
+                    class="watch-card__poster"
+                    src="../assets/images/worship-booth-1-poster-1x.jpg"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-1-poster-1x.jpg 450w, ../assets/images/worship-booth-1-poster-2x.jpg 720w"
+                    width="450"
+                    height="800"
+                    alt="Paul Barnes Jr. playing drums live in the worship drum booth"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  >
+                </picture>
+                <button type="button" class="watch-card__play" data-watch-play aria-label="Play worship video 1">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                    <polygon points="7,4 20,12 7,20" />
+                  </svg>
+                </button>
+              </div>
+              <p class="worship-card__label">Worship</p>
+            </article>
+
+            <!-- Worship Video 2 -->
+            <article class="worship-card">
+              <div
+                class="worship-card__media"
+                data-watch-player="local"
+                data-video-src="../assets/video/worship-booth-2.mp4"
+                data-video-poster="../assets/images/worship-booth-2-poster-1x.jpg"
+                data-video-title="Worship drum booth video 2"
+              >
+                <picture class="watch-card__poster-pic">
+                  <source
+                    type="image/webp"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-2-poster-1x.webp 450w, ../assets/images/worship-booth-2-poster-2x.webp 720w"
+                  >
+                  <img
+                    class="watch-card__poster"
+                    src="../assets/images/worship-booth-2-poster-1x.jpg"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-2-poster-1x.jpg 450w, ../assets/images/worship-booth-2-poster-2x.jpg 720w"
+                    width="450"
+                    height="800"
+                    alt="Paul Barnes Jr. drumming in a glass worship booth during a chorus build"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  >
+                </picture>
+                <button type="button" class="watch-card__play" data-watch-play aria-label="Play worship video 2">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                    <polygon points="7,4 20,12 7,20" />
+                  </svg>
+                </button>
+              </div>
+              <p class="worship-card__label">Worship</p>
+            </article>
+
+            <!-- Worship Video 3 -->
+            <article class="worship-card">
+              <div
+                class="worship-card__media"
+                data-watch-player="local"
+                data-video-src="../assets/video/worship-booth-3.mp4"
+                data-video-poster="../assets/images/worship-booth-3-poster-1x.jpg"
+                data-video-title="Worship drum booth video 3"
+              >
+                <picture class="watch-card__poster-pic">
+                  <source
+                    type="image/webp"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-3-poster-1x.webp 450w, ../assets/images/worship-booth-3-poster-2x.webp 720w"
+                  >
+                  <img
+                    class="watch-card__poster"
+                    src="../assets/images/worship-booth-3-poster-1x.jpg"
+                    sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 380px"
+                    srcset="../assets/images/worship-booth-3-poster-1x.jpg 450w, ../assets/images/worship-booth-3-poster-2x.jpg 720w"
+                    width="450"
+                    height="800"
+                    alt="Paul Barnes Jr. playing a full worship set from the drum booth"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  >
+                </picture>
+                <button type="button" class="watch-card__play" data-watch-play aria-label="Play worship video 3">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                    <polygon points="7,4 20,12 7,20" />
+                  </svg>
+                </button>
+              </div>
+              <p class="worship-card__label">Worship</p>
+            </article>
+          </div>
+
+          <div class="pf-worship__copy-col">
+            <p class="pf-body pf-worship__copy">Paul plays and leads worship for churches, serving the room first. Sunday sets, special services and worship nights.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRESS (Same row style as Listen, opening in a new tab) -->
+    <section class="pf-section pf-press" id="press" aria-labelledby="press-heading">
+      <div class="pf-container">
+        <h2 id="press-heading" class="pf-heading">Press</h2>
+
+        <ul class="pf-list">
+          <li class="pf-list__row">
+            <a class="pf-press__link" href="https://youtu.be/iGjTt-ROEnI" target="_blank" rel="noopener">
+              <span class="pf-list__title">Dial-A-Drummer Podcast, Ep. 25</span>
+              <span class="pf-list__action" aria-hidden="true">Watch &nearr;</span>
+            </a>
+          </li>
+          <li class="pf-list__row">
+            <a class="pf-press__link" href="https://youtu.be/ujzmuVKAZaE" target="_blank" rel="noopener">
+              <span class="pf-list__title">Hops Metal Show Interview, 2024</span>
+              <span class="pf-list__action" aria-hidden="true">Watch &nearr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT CTA (Preserved handwritten CTA matching Homepage Section 3 style) -->
+    <section class="pf-section portfolio-cta" id="portfolio-cta" aria-labelledby="portfolio-cta-heading">
+      <div class="pf-container">
+        <div class="portfolio-cta__inner">
+          <h2 id="portfolio-cta-heading" class="portfolio-cta__heading">Want Paul on your next stage?</h2>
+          <a class="pbj-cta portfolio-cta__link" href="/contact" aria-label="Contact Paul">
+            <span class="hero__cta-row">
+              <span class="pbj-cta__text">Contact Paul</span>
+              <svg class="hero__cta-arrow" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+                <path d="M4 24 C12 20, 21 14, 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M21 6 C25 6.5, 29 6, 33 5.5 C31 9.5, 30 13.5, 29.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <svg class="hero__cta-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path class="hero__cta-underline-path" d="M4 12 C42 7, 94 14, 146 9 C178 6, 200 10, 216 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
             </svg>
-          </span>
-          <svg class="hero__cta-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <path class="hero__cta-underline-path" d="M4 12 C42 7, 94 14, 146 9 C178 6, 200 10, 216 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-          </svg>
-        </a>
+          </a>
+        </div>
       </div>
     </section>
   </main>
